@@ -1,0 +1,54 @@
+{
+  "description": "Operator corrections to the Schwab OpenAPI specs. Applied by the CLI at runtime (auth + required-order-fields); documented here so assumptions are visible.",
+  "patches": [
+    {
+      "id": "auth-authorization-url",
+      "description": "Spec authorizationUrl hard-codes Schwab's developer-portal client_id, scope=readonly and a developer.schwab.com redirect. The CLI uses the user's own app key (SCHWAB_APP_KEY) and registered redirect URI (SCHWAB_REDIRECT_URI), and sends no scope parameter.",
+      "operation": "override",
+      "target": "securitySchemes.oauth.flows.authorizationCode.authorizationUrl",
+      "value": "https://api.schwabapi.com/v1/oauth/authorize"
+    },
+    {
+      "id": "auth-token-url",
+      "description": "tokenUrl from the spec is correct. Token requests use HTTP Basic (base64(app_key:app_secret)) with a form body, not PKCE. Assumption derived from Schwab developer documentation; verify live.",
+      "operation": "confirm",
+      "target": "securitySchemes.oauth.flows.authorizationCode.tokenUrl",
+      "value": "https://api.schwabapi.com/v1/oauth/token"
+    },
+    {
+      "id": "auth-scopes",
+      "description": "Spec declares scopes {} but security requires read/write. Schwab grants scope per app registration; the CLI does not request scopes.",
+      "operation": "override",
+      "target": "securitySchemes.oauth.flows.authorizationCode.scopes",
+      "value": {}
+    },
+    {
+      "id": "order-required-fields",
+      "description": "OrderRequest declares no required fields in the spec. Schwab rejects orders without these; the CLI validates them locally before any network call.",
+      "operation": "merge",
+      "target": "schemas.trader.OrderRequest.required",
+      "value": ["session", "duration", "orderType", "orderStrategyType", "orderLegCollection"]
+    },
+    {
+      "id": "refresh-token-lifetime",
+      "description": "Refresh tokens are assumed to live 7 days (not in the spec). Configurable via refresh_token_ttl_seconds in config.toml.",
+      "operation": "assume",
+      "target": "auth.refresh_token_ttl_seconds",
+      "value": 604800
+    },
+    {
+      "id": "single-environment",
+      "description": "Schwab exposes only a production environment. No test/syst base URLs exist; --env accepts only 'prod'.",
+      "operation": "assume",
+      "target": "environments",
+      "value": ["prod"]
+    },
+    {
+      "id": "preview-body",
+      "description": "previewOrder is documented with a PreviewOrder (response-shaped) body schema. The CLI sends the same order JSON used for placeOrder. Unverified against the live API.",
+      "operation": "assume",
+      "target": "paths./accounts/{accountNumber}/previewOrder.post.requestBody",
+      "value": "OrderRequest"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Raw spec downloads from the Schwab developer portal (login-gated; vendor-owned). Cleaned copies live in schwab-cli/specs/.
+/specs/
+.DS_Store
+.venv/
+__pycache__/

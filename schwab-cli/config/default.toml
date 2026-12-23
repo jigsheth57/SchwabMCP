@@ -1,0 +1,18 @@
+# Copy to ~/.schwab-cli/config.toml (or $SCHWAB_CLI_HOME/config.toml). Environment variables override this file.
+# Secrets (SCHWAB_APP_KEY, SCHWAB_APP_SECRET) are NEVER read from this file.
+
+# Must exactly match the callback URL registered on your Schwab app.
+# redirect_uri = "https://your-host.example/path/callback"
+
+# Local port for `schwab auth login --listen` (your HTTPS proxy should forward the callback here).
+# listen_host = "127.0.0.1"
+# listen_port = 8080
+
+# timeout_s = 30
+# refresh_token_ttl_seconds = 604800   # assumption: 7 days (not in the spec)
+
+# Endpoint overrides (normally unnecessary; Schwab has only production):
+# trader_base_url = "https://api.schwabapi.com/trader/v1"
+# marketdata_base_url = "https://api.schwabapi.com/marketdata/v1"
+# token_url = "https://api.schwabapi.com/v1/oauth/token"
+# authorize_url = "https://api.schwabapi.com/v1/oauth/authorize"

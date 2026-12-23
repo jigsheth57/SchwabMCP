@@ -1,0 +1,10 @@
+.env
+.env.*
+tokens.json
+pending_auth.json
+accounts-cache.json
+__pycache__/
+*.egg-info/
+.venv/
+build/
+dist/

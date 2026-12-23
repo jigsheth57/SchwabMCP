@@ -1,0 +1,6949 @@
+{
+ "apis": {
+  "marketdata": {
+   "base_url": "https://api.schwabapi.com/marketdata/v1",
+   "spec_version": "1.0.0",
+   "title": "Market Data"
+  },
+  "trader": {
+   "base_url": "https://api.schwabapi.com/trader/v1",
+   "spec_version": "1.0.0",
+   "title": "Trader API - Account Access and User Preferences"
+  }
+ },
+ "operations": [
+  {
+   "api": "trader",
+   "body": null,
+   "group": "account",
+   "id": "account.get",
+   "method": "GET",
+   "operation_id": "getAccount",
+   "params": [
+    {
+     "api_name": "accountNumber",
+     "description": "The encrypted ID of the account",
+     "enum": null,
+     "flag": "account",
+     "format": null,
+     "in": "path",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "fields",
+     "description": "This allows one to determine which fields they want returned. Possible values in this String can be: positions Example: fields=positions",
+     "enum": null,
+     "flag": "fields",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "path": "/accounts/{accountNumber}",
+   "risk": "read",
+   "summary": "Get a specific account balance and positions for the logged in user.",
+   "verb": "get"
+  },
+  {
+   "api": "trader",
+   "body": null,
+   "group": "account",
+   "id": "account.list",
+   "method": "GET",
+   "operation_id": "getAccounts",
+   "params": [
+    {
+     "api_name": "fields",
+     "description": "This allows one to determine which fields they want returned. Possible value in this String can be: positions Example: fields=positions",
+     "enum": null,
+     "flag": "fields",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "path": "/accounts",
+   "risk": "read",
+   "summary": "Get linked account(s) balances and positions for the logged in user.",
+   "verb": "list"
+  },
+  {
+   "api": "trader",
+   "body": null,
+   "group": "account",
+   "id": "account.numbers",
+   "method": "GET",
+   "operation_id": "getAccountNumbers",
+   "params": [],
+   "path": "/accounts/accountNumbers",
+   "risk": "read",
+   "summary": "Get list of account numbers and their encrypted values",
+   "verb": "numbers"
+  },
+  {
+   "api": "marketdata",
+   "body": null,
+   "group": "instrument",
+   "id": "instrument.get",
+   "method": "GET",
+   "operation_id": "getInstrumentsByCusip",
+   "params": [
+    {
+     "api_name": "cusip_id",
+     "description": "cusip of a security",
+     "enum": null,
+     "flag": "cusip",
+     "format": null,
+     "in": "path",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "path": "/instruments/{cusip_id}",
+   "risk": "read",
+   "summary": "Get Instrument by specific cusip",
+   "verb": "get"
+  },
+  {
+   "api": "marketdata",
+   "body": null,
+   "group": "instrument",
+   "id": "instrument.search",
+   "method": "GET",
+   "operation_id": "getInstruments",
+   "params": [
+    {
+     "api_name": "symbol",
+     "description": "symbol of a security",
+     "enum": null,
+     "flag": "symbol",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "projection",
+     "description": "search by",
+     "enum": [
+      "symbol-search",
+      "symbol-regex",
+      "desc-search",
+      "desc-regex",
+      "search",
+      "fundamental"
+     ],
+     "flag": "projection",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "path": "/instruments",
+   "risk": "read",
+   "summary": "Get Instruments by symbols and projections.",
+   "verb": "search"
+  },
+  {
+   "api": "marketdata",
+   "body": null,
+   "group": "market-hours",
+   "id": "market-hours.get",
+   "method": "GET",
+   "operation_id": "getMarketHour",
+   "params": [
+    {
+     "api_name": "market_id",
+     "description": "market id",
+     "enum": [
+      "equity",
+      "option",
+      "bond",
+      "future",
+      "forex"
+     ],
+     "flag": "market",
+     "format": null,
+     "in": "path",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "date",
+     "description": "Valid date range is from currentdate to 1 year from today. It will default to current day if not entered. Date format:YYYY-MM-DD",
+     "enum": null,
+     "flag": "date",
+     "format": "date",
+     "in": "query",
+     "kind": "date",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "path": "/markets/{market_id}",
+   "risk": "read",
+   "summary": "Get Market Hours for a single market.",
+   "verb": "get"
+  },
+  {
+   "api": "marketdata",
+   "body": null,
+   "group": "market-hours",
+   "id": "market-hours.list",
+   "method": "GET",
+   "operation_id": "getMarketHours",
+   "params": [
+    {
+     "api_name": "markets",
+     "description": "List of markets",
+     "enum": [
+      "equity",
+      "option",
+      "bond",
+      "future",
+      "forex"
+     ],
+     "flag": "markets",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": true,
+     "type": "csv"
+    },
+    {
+     "api_name": "date",
+     "description": "Valid date range is from currentdate to 1 year from today. It will default to current day if not entered. Date format:YYYY-MM-DD",
+     "enum": null,
+     "flag": "date",
+     "format": "date",
+     "in": "query",
+     "kind": "date",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "path": "/markets",
+   "risk": "read",
+   "summary": "Get Market Hours for different markets.",
+   "verb": "list"
+  },
+  {
+   "api": "marketdata",
+   "body": null,
+   "group": "mover",
+   "id": "mover.list",
+   "method": "GET",
+   "operation_id": "getMovers",
+   "params": [
+    {
+     "api_name": "symbol_id",
+     "description": "Index Symbol",
+     "enum": [
+      "$DJI",
+      "$COMPX",
+      "$SPX",
+      "NYSE",
+      "NASDAQ",
+      "OTCBB",
+      "INDEX_ALL",
+      "EQUITY_ALL",
+      "OPTION_ALL",
+      "OPTION_PUT",
+      "OPTION_CALL"
+     ],
+     "flag": "index",
+     "format": null,
+     "in": "path",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "sort",
+     "description": "Sort by a particular attribute",
+     "enum": [
+      "VOLUME",
+      "TRADES",
+      "PERCENT_CHANGE_UP",
+      "PERCENT_CHANGE_DOWN"
+     ],
+     "flag": "sort",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "string"
+    },
+    {
+     "api_name": "frequency",
+     "description": "To return movers with the specified directions of up or down",
+     "enum": [
+      0,
+      1,
+      5,
+      10,
+      30,
+      60
+     ],
+     "flag": "frequency",
+     "format": "int32",
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "integer"
+    }
+   ],
+   "path": "/movers/{symbol_id}",
+   "risk": "read",
+   "summary": "Get Movers for a specific index.",
+   "verb": "list"
+  },
+  {
+   "api": "marketdata",
+   "body": null,
+   "group": "option-chain",
+   "id": "option-chain.get",
+   "method": "GET",
+   "operation_id": "getChain",
+   "params": [
+    {
+     "api_name": "symbol",
+     "description": "Enter one symbol",
+     "enum": null,
+     "flag": "symbol",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "contractType",
+     "description": "Contract Type",
+     "enum": [
+      "CALL",
+      "PUT",
+      "ALL"
+     ],
+     "flag": "contract-type",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "string"
+    },
+    {
+     "api_name": "strikeCount",
+     "description": "The Number of strikes to return above or below the at-the-money price",
+     "enum": null,
+     "flag": "strike-count",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "integer"
+    },
+    {
+     "api_name": "includeUnderlyingQuote",
+     "description": "Underlying quotes to be included",
+     "enum": null,
+     "flag": "include-underlying-quote",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "boolean"
+    },
+    {
+     "api_name": "strategy",
+     "description": "OptionChain strategy. Default is SINGLE. ANALYTICAL allows the use of volatility, underlyingPrice, interestRate, and daysToExpiration params to calculate theoretical values.",
+     "enum": [
+      "SINGLE",
+      "ANALYTICAL",
+      "COVERED",
+      "VERTICAL",
+      "CALENDAR",
+      "STRANGLE",
+      "STRADDLE",
+      "BUTTERFLY",
+      "CONDOR",
+      "DIAGONAL",
+      "COLLAR",
+      "ROLL"
+     ],
+     "flag": "strategy",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "string"
+    },
+    {
+     "api_name": "interval",
+     "description": "Strike interval for spread strategy chains (see strategy param)",
+     "enum": null,
+     "flag": "interval",
+     "format": "double",
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "number"
+    },
+    {
+     "api_name": "strike",
+     "description": "Strike Price",
+     "enum": null,
+     "flag": "strike",
+     "format": "double",
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "number"
+    },
+    {
+     "api_name": "range",
+     "description": "Range(ITM/NTM/OTM etc.)",
+     "enum": null,
+     "flag": "range",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "string"
+    },
+    {
+     "api_name": "fromDate",
+     "description": "From date(pattern: yyyy-MM-dd)",
+     "enum": null,
+     "flag": "from-date",
+     "format": "date",
+     "in": "query",
+     "kind": "date",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "api_name": "toDate",
+     "description": "To date (pattern: yyyy-MM-dd)",
+     "enum": null,
+     "flag": "to-date",
+     "format": "date",
+     "in": "query",
+     "kind": "date",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "api_name": "volatility",
+     "description": "Volatility to use in calculations. Applies only to ANALYTICAL strategy chains (see strategy param)",
+     "enum": null,
+     "flag": "volatility",
+     "format": "double",
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "number"
+    },
+    {
+     "api_name": "underlyingPrice",
+     "description": "Underlying price to use in calculations. Applies only to ANALYTICAL strategy chains (see strategy param)",
+     "enum": null,
+     "flag": "underlying-price",
+     "format": "double",
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "number"
+    },
+    {
+     "api_name": "interestRate",
+     "description": "Interest rate to use in calculations. Applies only to ANALYTICAL strategy chains (see strategy param)",
+     "enum": null,
+     "flag": "interest-rate",
+     "format": "double",
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "number"
+    },
+    {
+     "api_name": "daysToExpiration",
+     "description": "Days to expiration to use in calculations. Applies only to ANALYTICAL strategy chains (see strategy param)",
+     "enum": null,
+     "flag": "days-to-expiration",
+     "format": "int32",
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "integer"
+    },
+    {
+     "api_name": "expMonth",
+     "description": "Expiration month",
+     "enum": [
+      "JAN",
+      "FEB",
+      "MAR",
+      "APR",
+      "MAY",
+      "JUN",
+      "JUL",
+      "AUG",
+      "SEP",
+      "OCT",
+      "NOV",
+      "DEC",
+      "ALL"
+     ],
+     "flag": "exp-month",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "string"
+    },
+    {
+     "api_name": "optionType",
+     "description": "Option Type",
+     "enum": null,
+     "flag": "option-type",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "string"
+    },
+    {
+     "api_name": "entitlement",
+     "description": "Applicable only if its retail token, entitlement of client PP-PayingPro, NP-NonPro and PN-NonPayingPro",
+     "enum": [
+      "PN",
+      "NP",
+      "PP"
+     ],
+     "flag": "entitlement",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "path": "/chains",
+   "risk": "read",
+   "summary": "Get option chain for an optionable Symbol",
+   "verb": "get"
+  },
+  {
+   "api": "marketdata",
+   "body": null,
+   "group": "option-expiration",
+   "id": "option-expiration.get",
+   "method": "GET",
+   "operation_id": "getExpirationChain",
+   "params": [
+    {
+     "api_name": "symbol",
+     "description": "Enter one symbol",
+     "enum": null,
+     "flag": "symbol",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "path": "/expirationchain",
+   "risk": "read",
+   "summary": "Get option expiration chain for an optionable symbol",
+   "verb": "get"
+  },
+  {
+   "api": "trader",
+   "body": null,
+   "group": "order",
+   "id": "order.cancel",
+   "method": "DELETE",
+   "operation_id": "cancelOrder",
+   "params": [
+    {
+     "api_name": "accountNumber",
+     "description": "The encrypted ID of the account",
+     "enum": null,
+     "flag": "account",
+     "format": null,
+     "in": "path",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "orderId",
+     "description": "The ID of the order being cancelled",
+     "enum": null,
+     "flag": "order-id",
+     "format": "int64",
+     "in": "path",
+     "kind": null,
+     "required": true,
+     "type": "integer"
+    }
+   ],
+   "path": "/accounts/{accountNumber}/orders/{orderId}",
+   "risk": "write-high",
+   "summary": "Cancel an order for a specific account",
+   "verb": "cancel"
+  },
+  {
+   "api": "trader",
+   "body": null,
+   "group": "order",
+   "id": "order.get",
+   "method": "GET",
+   "operation_id": "getOrder",
+   "params": [
+    {
+     "api_name": "accountNumber",
+     "description": "The encrypted ID of the account",
+     "enum": null,
+     "flag": "account",
+     "format": null,
+     "in": "path",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "orderId",
+     "description": "The ID of the order being retrieved.",
+     "enum": null,
+     "flag": "order-id",
+     "format": "int64",
+     "in": "path",
+     "kind": null,
+     "required": true,
+     "type": "integer"
+    }
+   ],
+   "path": "/accounts/{accountNumber}/orders/{orderId}",
+   "risk": "read",
+   "summary": "Get a specific order by its ID, for a specific account",
+   "verb": "get"
+  },
+  {
+   "api": "trader",
+   "body": null,
+   "group": "order",
+   "id": "order.list",
+   "method": "GET",
+   "operation_id": "getOrdersByPathParam",
+   "params": [
+    {
+     "api_name": "accountNumber",
+     "description": "The encrypted ID of the account",
+     "enum": null,
+     "flag": "account",
+     "format": null,
+     "in": "path",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "maxResults",
+     "description": "The max number of orders to retrieve. Default is 3000.",
+     "enum": null,
+     "flag": "max-results",
+     "format": "int64",
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "integer"
+    },
+    {
+     "api_name": "fromEnteredTime",
+     "description": "Specifies that no orders entered before this time should be returned. Valid ISO-8601 formats are : yyyy-MM-dd'T'HH:mm:ss.SSSZ Example fromEnteredTime is '2024-03-29T00:00:00.000Z'. 'toEnteredTime' must also be set.",
+     "enum": null,
+     "flag": "from-entered-time",
+     "format": null,
+     "in": "query",
+     "kind": "iso_datetime_from",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "toEnteredTime",
+     "description": "Specifies that no orders entered after this time should be returned.Valid ISO-8601 formats are : yyyy-MM-dd'T'HH:mm:ss.SSSZ . Example toEnteredTime is '2024-04-28T23:59:59.000Z'. 'fromEnteredTime' must also be set.",
+     "enum": null,
+     "flag": "to-entered-time",
+     "format": null,
+     "in": "query",
+     "kind": "iso_datetime_to",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "status",
+     "description": "Specifies that only orders of this status should be returned.",
+     "enum": [
+      "AWAITING_PARENT_ORDER",
+      "AWAITING_CONDITION",
+      "AWAITING_STOP_CONDITION",
+      "AWAITING_MANUAL_REVIEW",
+      "ACCEPTED",
+      "AWAITING_UR_OUT",
+      "PENDING_ACTIVATION",
+      "QUEUED",
+      "WORKING",
+      "REJECTED",
+      "PENDING_CANCEL",
+      "CANCELED",
+      "PENDING_REPLACE",
+      "REPLACED",
+      "FILLED",
+      "EXPIRED",
+      "NEW",
+      "AWAITING_RELEASE_TIME",
+      "PENDING_ACKNOWLEDGEMENT",
+      "PENDING_RECALL",
+      "UNKNOWN"
+     ],
+     "flag": "status",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "path": "/accounts/{accountNumber}/orders",
+   "risk": "read",
+   "summary": "Get all orders for a specific account.",
+   "verb": "list"
+  },
+  {
+   "api": "trader",
+   "body": null,
+   "group": "order",
+   "id": "order.list-all",
+   "method": "GET",
+   "operation_id": "getOrdersByQueryParam",
+   "params": [
+    {
+     "api_name": "maxResults",
+     "description": "The max number of orders to retrieve. Default is 3000.",
+     "enum": null,
+     "flag": "max-results",
+     "format": "int64",
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "integer"
+    },
+    {
+     "api_name": "fromEnteredTime",
+     "description": "Specifies that no orders entered before this time should be returned. Valid ISO-8601 formats are- yyyy-MM-dd'T'HH:mm:ss.SSSZ Date must be within 60 days from today's date. 'toEnteredTime' must also be set.",
+     "enum": null,
+     "flag": "from-entered-time",
+     "format": null,
+     "in": "query",
+     "kind": "iso_datetime_from",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "toEnteredTime",
+     "description": "Specifies that no orders entered after this time should be returned.Valid ISO-8601 formats are - yyyy-MM-dd'T'HH:mm:ss.SSSZ. 'fromEnteredTime' must also be set.",
+     "enum": null,
+     "flag": "to-entered-time",
+     "format": null,
+     "in": "query",
+     "kind": "iso_datetime_to",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "status",
+     "description": "Specifies that only orders of this status should be returned.",
+     "enum": [
+      "AWAITING_PARENT_ORDER",
+      "AWAITING_CONDITION",
+      "AWAITING_STOP_CONDITION",
+      "AWAITING_MANUAL_REVIEW",
+      "ACCEPTED",
+      "AWAITING_UR_OUT",
+      "PENDING_ACTIVATION",
+      "QUEUED",
+      "WORKING",
+      "REJECTED",
+      "PENDING_CANCEL",
+      "CANCELED",
+      "PENDING_REPLACE",
+      "REPLACED",
+      "FILLED",
+      "EXPIRED",
+      "NEW",
+      "AWAITING_RELEASE_TIME",
+      "PENDING_ACKNOWLEDGEMENT",
+      "PENDING_RECALL",
+      "UNKNOWN"
+     ],
+     "flag": "status",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "path": "/orders",
+   "risk": "read",
+   "summary": "Get all orders for all accounts",
+   "verb": "list-all"
+  },
+  {
+   "api": "trader",
+   "body": {
+    "required": true,
+    "schema": "OrderRequest"
+   },
+   "group": "order",
+   "id": "order.place",
+   "method": "POST",
+   "operation_id": "placeOrder",
+   "params": [
+    {
+     "api_name": "accountNumber",
+     "description": "The encrypted ID of the account",
+     "enum": null,
+     "flag": "account",
+     "format": null,
+     "in": "path",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "path": "/accounts/{accountNumber}/orders",
+   "risk": "write-critical",
+   "summary": "Place order for a specific account.",
+   "verb": "place"
+  },
+  {
+   "api": "trader",
+   "body": {
+    "required": true,
+    "schema": "OrderRequest"
+   },
+   "group": "order",
+   "id": "order.preview",
+   "method": "POST",
+   "operation_id": "previewOrder",
+   "params": [
+    {
+     "api_name": "accountNumber",
+     "description": "The encrypted ID of the account",
+     "enum": null,
+     "flag": "account",
+     "format": null,
+     "in": "path",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "path": "/accounts/{accountNumber}/previewOrder",
+   "risk": "read",
+   "summary": "Preview order for a specific account.",
+   "verb": "preview"
+  },
+  {
+   "api": "trader",
+   "body": {
+    "required": true,
+    "schema": "OrderRequest"
+   },
+   "group": "order",
+   "id": "order.replace",
+   "method": "PUT",
+   "operation_id": "replaceOrder",
+   "params": [
+    {
+     "api_name": "accountNumber",
+     "description": "The encrypted ID of the account",
+     "enum": null,
+     "flag": "account",
+     "format": null,
+     "in": "path",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "orderId",
+     "description": "The ID of the order being retrieved.",
+     "enum": null,
+     "flag": "order-id",
+     "format": "int64",
+     "in": "path",
+     "kind": null,
+     "required": true,
+     "type": "integer"
+    }
+   ],
+   "path": "/accounts/{accountNumber}/orders/{orderId}",
+   "risk": "write-critical",
+   "summary": "Replace order for a specific account",
+   "verb": "replace"
+  },
+  {
+   "api": "marketdata",
+   "body": null,
+   "group": "price-history",
+   "id": "price-history.get",
+   "method": "GET",
+   "operation_id": "getPriceHistory",
+   "params": [
+    {
+     "api_name": "symbol",
+     "description": "The Equity symbol used to look up price history",
+     "enum": null,
+     "flag": "symbol",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "periodType",
+     "description": "The chart period being requested.",
+     "enum": [
+      "day",
+      "month",
+      "year",
+      "ytd"
+     ],
+     "flag": "period-type",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "string"
+    },
+    {
+     "api_name": "period",
+     "description": "The number of chart period types. If the periodType is - day - valid values are 1, 2, 3, 4, 5, 10 - month - valid values are 1, 2, 3, 6 - year - valid values are 1, 2, 3, 5, 10, 15, 20 - ytd - valid values are 1 If the period is not specified and the periodType is - day - default period is 10. - month - default period is 1. - year - default period is 1. - ytd - default period is 1.",
+     "enum": null,
+     "flag": "period",
+     "format": "int32",
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "integer"
+    },
+    {
+     "api_name": "frequencyType",
+     "description": "The time frequencyType If the periodType is - day - valid value is minute - month - valid values are daily, weekly - year - valid values are daily, weekly, monthly - ytd - valid values are daily, weekly If frequencyType is not specified, default value depends on the periodType - day - defaulted to minute. - month - defaulted to weekly. - year - defaulted to monthly. - ytd - defaulted to weekly.",
+     "enum": [
+      "minute",
+      "daily",
+      "weekly",
+      "monthly"
+     ],
+     "flag": "frequency-type",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "string"
+    },
+    {
+     "api_name": "frequency",
+     "description": "The time frequency duration If the frequencyType is - minute - valid values are 1, 5, 10, 15, 30 - daily - valid value is 1 - weekly - valid value is 1 - monthly - valid value is 1 If frequency is not specified, default value is 1",
+     "enum": null,
+     "flag": "frequency",
+     "format": "int32",
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "integer"
+    },
+    {
+     "api_name": "startDate",
+     "description": "The start date, Time in milliseconds since the UNIX epoch eg 1451624400000 If not specified startDate will be (endDate - period) excluding weekends and holidays.",
+     "enum": null,
+     "flag": "start-date",
+     "format": "int64",
+     "in": "query",
+     "kind": "epoch_ms",
+     "required": false,
+     "type": "integer"
+    },
+    {
+     "api_name": "endDate",
+     "description": "The end date, Time in milliseconds since the UNIX epoch eg 1451624400000 If not specified, the endDate will default to the market close of previous business day.",
+     "enum": null,
+     "flag": "end-date",
+     "format": "int64",
+     "in": "query",
+     "kind": "epoch_ms",
+     "required": false,
+     "type": "integer"
+    },
+    {
+     "api_name": "needExtendedHoursData",
+     "description": "Need extended hours data",
+     "enum": null,
+     "flag": "need-extended-hours-data",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "boolean"
+    },
+    {
+     "api_name": "needPreviousClose",
+     "description": "Need previous close price/date",
+     "enum": null,
+     "flag": "need-previous-close",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "boolean"
+    }
+   ],
+   "path": "/pricehistory",
+   "risk": "read",
+   "summary": "Get PriceHistory for a single symbol and date ranges.",
+   "verb": "get"
+  },
+  {
+   "api": "marketdata",
+   "body": null,
+   "group": "quote",
+   "id": "quote.get",
+   "method": "GET",
+   "operation_id": "getQuote",
+   "params": [
+    {
+     "api_name": "symbol_id",
+     "description": "Symbol of instrument",
+     "enum": null,
+     "flag": "symbol",
+     "format": null,
+     "in": "path",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "fields",
+     "description": "Request for subset of data by passing coma separated list of root nodes, possible root nodes are quote, fundamental, extended, reference, regular. Sending `quote, fundamental` in request will return quote and fundamental data in response. Dont send this attribute for full response.",
+     "enum": null,
+     "flag": "fields",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "path": "/{symbol_id}/quotes",
+   "risk": "read",
+   "summary": "Get Quote by single symbol.",
+   "verb": "get"
+  },
+  {
+   "api": "marketdata",
+   "body": null,
+   "group": "quote",
+   "id": "quote.list",
+   "method": "GET",
+   "operation_id": "getQuotes",
+   "params": [
+    {
+     "api_name": "symbols",
+     "description": "Comma separated list of symbol(s) to look up a quote",
+     "enum": null,
+     "flag": "symbols",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "string"
+    },
+    {
+     "api_name": "fields",
+     "description": "Request for subset of data by passing coma separated list of root nodes, possible root nodes are quote, fundamental, extended, reference, regular. Sending `quote, fundamental` in request will return quote and fundamental data in response. Dont send this attribute for full response.",
+     "enum": null,
+     "flag": "fields",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "string"
+    },
+    {
+     "api_name": "indicative",
+     "description": "Include indicative symbol quotes for all ETF symbols in request. If ETF symbol ABC is in request and indicative=true API will return quotes for ABC and its corresponding indicative quote for $ABC.IV",
+     "enum": null,
+     "flag": "indicative",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "boolean"
+    }
+   ],
+   "path": "/quotes",
+   "risk": "read",
+   "summary": "Get Quotes by list of symbols.",
+   "verb": "list"
+  },
+  {
+   "api": "trader",
+   "body": null,
+   "group": "transaction",
+   "id": "transaction.get",
+   "method": "GET",
+   "operation_id": "getTransactionsById",
+   "params": [
+    {
+     "api_name": "accountNumber",
+     "description": "The encrypted ID of the account",
+     "enum": null,
+     "flag": "account",
+     "format": null,
+     "in": "path",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "transactionId",
+     "description": "The ID of the transaction being retrieved.",
+     "enum": null,
+     "flag": "transaction-id",
+     "format": "int64",
+     "in": "path",
+     "kind": null,
+     "required": true,
+     "type": "integer"
+    }
+   ],
+   "path": "/accounts/{accountNumber}/transactions/{transactionId}",
+   "risk": "read",
+   "summary": "Get specific transaction information for a specific account",
+   "verb": "get"
+  },
+  {
+   "api": "trader",
+   "body": null,
+   "group": "transaction",
+   "id": "transaction.list",
+   "method": "GET",
+   "operation_id": "getTransactionsByPathParam",
+   "params": [
+    {
+     "api_name": "accountNumber",
+     "description": "The encrypted ID of the account",
+     "enum": null,
+     "flag": "account",
+     "format": null,
+     "in": "path",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "startDate",
+     "description": "Specifies that no transactions entered before this time should be returned. Valid ISO-8601 formats are : yyyy-MM-dd'T'HH:mm:ss.SSSZ . Example start date is '2024-03-28T21:10:42.000Z'. The 'endDate' must also be set.",
+     "enum": null,
+     "flag": "start-date",
+     "format": null,
+     "in": "query",
+     "kind": "iso_datetime_from",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "endDate",
+     "description": "Specifies that no transactions entered after this time should be returned.Valid ISO-8601 formats are : yyyy-MM-dd'T'HH:mm:ss.SSSZ . Example start date is '2024-05-10T21:10:42.000Z'. The 'startDate' must also be set.",
+     "enum": null,
+     "flag": "end-date",
+     "format": null,
+     "in": "query",
+     "kind": "iso_datetime_to",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "api_name": "symbol",
+     "description": "It filters all the transaction activities based on the symbol specified. NOTE: If there is any special character in the symbol, please send th encoded value.",
+     "enum": null,
+     "flag": "symbol",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": false,
+     "type": "string"
+    },
+    {
+     "api_name": "types",
+     "description": "Specifies that only transactions of this status should be returned.",
+     "enum": [
+      "TRADE",
+      "RECEIVE_AND_DELIVER",
+      "DIVIDEND_OR_INTEREST",
+      "ACH_RECEIPT",
+      "ACH_DISBURSEMENT",
+      "CASH_RECEIPT",
+      "CASH_DISBURSEMENT",
+      "ELECTRONIC_FUND",
+      "WIRE_OUT",
+      "WIRE_IN",
+      "JOURNAL",
+      "MEMORANDUM",
+      "MARGIN_CALL",
+      "MONEY_MARKET",
+      "SMA_ADJUSTMENT"
+     ],
+     "flag": "types",
+     "format": null,
+     "in": "query",
+     "kind": null,
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "path": "/accounts/{accountNumber}/transactions",
+   "risk": "read",
+   "summary": "Get all transactions information for a specific account.",
+   "verb": "list"
+  },
+  {
+   "api": "trader",
+   "body": null,
+   "group": "user-preference",
+   "id": "user-preference.get",
+   "method": "GET",
+   "operation_id": "getUserPreference",
+   "params": [],
+   "path": "/userPreference",
+   "risk": "read",
+   "summary": "Get user preference information for the logged in user.",
+   "verb": "get"
+  }
+ ],
+ "patches": [
+  {
+   "description": "Spec authorizationUrl hard-codes Schwab's developer-portal client_id, scope=readonly and a developer.schwab.com redirect. The CLI uses the user's own app key (SCHWAB_APP_KEY) and registered redirect URI (SCHWAB_REDIRECT_URI), and sends no scope parameter.",
+   "id": "auth-authorization-url",
+   "operation": "override",
+   "target": "securitySchemes.oauth.flows.authorizationCode.authorizationUrl",
+   "value": "https://api.schwabapi.com/v1/oauth/authorize"
+  },
+  {
+   "description": "tokenUrl from the spec is correct. Token requests use HTTP Basic (base64(app_key:app_secret)) with a form body, not PKCE. Assumption derived from Schwab developer documentation; verify live.",
+   "id": "auth-token-url",
+   "operation": "confirm",
+   "target": "securitySchemes.oauth.flows.authorizationCode.tokenUrl",
+   "value": "https://api.schwabapi.com/v1/oauth/token"
+  },
+  {
+   "description": "Spec declares scopes {} but security requires read/write. Schwab grants scope per app registration; the CLI does not request scopes.",
+   "id": "auth-scopes",
+   "operation": "override",
+   "target": "securitySchemes.oauth.flows.authorizationCode.scopes",
+   "value": {}
+  },
+  {
+   "description": "OrderRequest declares no required fields in the spec. Schwab rejects orders without these; the CLI validates them locally before any network call.",
+   "id": "order-required-fields",
+   "operation": "merge",
+   "target": "schemas.trader.OrderRequest.required",
+   "value": [
+    "session",
+    "duration",
+    "orderType",
+    "orderStrategyType",
+    "orderLegCollection"
+   ]
+  },
+  {
+   "description": "Refresh tokens are assumed to live 7 days (not in the spec). Configurable via refresh_token_ttl_seconds in config.toml.",
+   "id": "refresh-token-lifetime",
+   "operation": "assume",
+   "target": "auth.refresh_token_ttl_seconds",
+   "value": 604800
+  },
+  {
+   "description": "Schwab exposes only a production environment. No test/syst base URLs exist; --env accepts only 'prod'.",
+   "id": "single-environment",
+   "operation": "assume",
+   "target": "environments",
+   "value": [
+    "prod"
+   ]
+  },
+  {
+   "description": "previewOrder is documented with a PreviewOrder (response-shaped) body schema. The CLI sends the same order JSON used for placeOrder. Unverified against the live API.",
+   "id": "preview-body",
+   "operation": "assume",
+   "target": "paths./accounts/{accountNumber}/previewOrder.post.requestBody",
+   "value": "OrderRequest"
+  }
+ ],
+ "schema_version": "1.0.0",
+ "schemas": {
+  "marketdata": {
+   "AssetMainType": {
+    "description": "Instrument's asset type",
+    "enum": [
+     "BOND",
+     "EQUITY",
+     "FOREX",
+     "FUTURE",
+     "FUTURE_OPTION",
+     "INDEX",
+     "MUTUAL_FUND",
+     "OPTION"
+    ],
+    "type": "string"
+   },
+   "Bond": {
+    "properties": {
+     "assetType": {
+      "enum": [
+       "BOND",
+       "EQUITY",
+       "ETF",
+       "EXTENDED",
+       "FOREX",
+       "FUTURE",
+       "FUTURE_OPTION",
+       "FUNDAMENTAL",
+       "INDEX",
+       "INDICATOR",
+       "MUTUAL_FUND",
+       "OPTION",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     },
+     "bondFactor": {
+      "type": "string"
+     },
+     "bondMultiplier": {
+      "type": "string"
+     },
+     "bondPrice": {
+      "type": "number"
+     },
+     "cusip": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "exchange": {
+      "type": "string"
+     },
+     "symbol": {
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "BOND",
+       "EQUITY",
+       "ETF",
+       "EXTENDED",
+       "FOREX",
+       "FUTURE",
+       "FUTURE_OPTION",
+       "FUNDAMENTAL",
+       "INDEX",
+       "INDICATOR",
+       "MUTUAL_FUND",
+       "OPTION",
+       "UNKNOWN"
+      ],
+      "type": "string",
+      "writeOnly": true
+     }
+    },
+    "type": "object"
+   },
+   "Candle": {
+    "properties": {
+     "close": {
+      "format": "double",
+      "type": "number"
+     },
+     "datetime": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "datetimeISO8601": {
+      "format": "yyyy-MM-dd",
+      "type": "string"
+     },
+     "high": {
+      "format": "double",
+      "type": "number"
+     },
+     "low": {
+      "format": "double",
+      "type": "number"
+     },
+     "open": {
+      "format": "double",
+      "type": "number"
+     },
+     "volume": {
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "CandleList": {
+    "properties": {
+     "candles": {
+      "items": {
+       "$ref": "#/components/schemas/Candle"
+      },
+      "type": "array"
+     },
+     "empty": {
+      "type": "boolean"
+     },
+     "previousClose": {
+      "format": "double",
+      "type": "number"
+     },
+     "previousCloseDate": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "previousCloseDateISO8601": {
+      "format": "yyyy-MM-dd",
+      "type": "string"
+     },
+     "symbol": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "ContractType": {
+    "description": "Indicates call or put",
+    "enum": [
+     "P",
+     "C"
+    ],
+    "type": "string"
+   },
+   "DivFreq": {
+    "description": "Dividend frequency 1 \u2013 once a year or annually 2 \u2013 2x a year or semi-annualy 3 - 3x a year (ex. ARCO, EBRPF) 4 \u2013 4x a year or quarterly 6 - 6x per yr or every other month 11 \u2013 11x a year (ex. FBND, FCOR) 12 \u2013 12x a year or monthly",
+    "enum": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     11,
+     12,
+     null
+    ],
+    "nullable": true,
+    "type": "integer"
+   },
+   "EquityAssetSubType": {
+    "description": "Asset Sub Type (only there if applicable)",
+    "enum": [
+     "COE",
+     "PRF",
+     "ADR",
+     "GDR",
+     "CEF",
+     "ETF",
+     "ETN",
+     "UIT",
+     "WAR",
+     "RGT",
+     null
+    ],
+    "nullable": true,
+    "type": "string"
+   },
+   "EquityResponse": {
+    "description": "Quote info of Equity security",
+    "properties": {
+     "assetMainType": {
+      "$ref": "#/components/schemas/AssetMainType"
+     },
+     "assetSubType": {
+      "$ref": "#/components/schemas/EquityAssetSubType"
+     },
+     "extended": {
+      "$ref": "#/components/schemas/ExtendedMarket"
+     },
+     "fundamental": {
+      "$ref": "#/components/schemas/Fundamental"
+     },
+     "quote": {
+      "$ref": "#/components/schemas/QuoteEquity"
+     },
+     "quoteType": {
+      "$ref": "#/components/schemas/QuoteType"
+     },
+     "realtime": {
+      "description": "is quote realtime",
+      "example": true,
+      "type": "boolean"
+     },
+     "reference": {
+      "$ref": "#/components/schemas/ReferenceEquity"
+     },
+     "regular": {
+      "$ref": "#/components/schemas/RegularMarket"
+     },
+     "ssid": {
+      "description": "SSID of instrument",
+      "example": 1234567890,
+      "format": "int64",
+      "type": "integer"
+     },
+     "symbol": {
+      "description": "Symbol of instrument",
+      "example": "AAPL",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "Error": {
+    "properties": {
+     "detail": {
+      "description": "Detailed error description.",
+      "example": "Search combination should not exceed 500.",
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "description": "Unique error id.",
+      "example": "9821320c-8500-4edf-bd46-a9299c13d2e0",
+      "format": "uuid",
+      "readOnly": true,
+      "type": "string"
+     },
+     "source": {
+      "$ref": "#/components/schemas/ErrorSource"
+     },
+     "status": {
+      "description": "The HTTP status code .",
+      "enum": [
+       "400",
+       "401",
+       "404",
+       "500"
+      ],
+      "example": "400",
+      "readOnly": true,
+      "type": "string"
+     },
+     "title": {
+      "description": "Short error description.",
+      "example": "Missing header",
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "ErrorResponse": {
+    "properties": {
+     "errors": {
+      "items": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "ErrorSource": {
+    "description": "Who is responsible for triggering these errors.",
+    "properties": {
+     "header": {
+      "description": "header name which lead to this error message.",
+      "example": "Schwab-Client-CorrelId",
+      "readOnly": true,
+      "type": "string"
+     },
+     "parameter": {
+      "description": "parameter name which lead to this error message.",
+      "example": "fields",
+      "readOnly": true,
+      "type": "string"
+     },
+     "pointer": {
+      "description": "list of attributes which lead to this error message.",
+      "example": [
+       "/data/attributes/symbols",
+       "/data/attributes/cusips",
+       "/data/attributes/ssids"
+      ],
+      "items": {
+       "type": "string"
+      },
+      "readOnly": true,
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "ExerciseType": {
+    "description": "option contract exercise type America or European",
+    "enum": [
+     "A",
+     "E"
+    ],
+    "type": "string"
+   },
+   "Expiration": {
+    "description": "expiration type",
+    "properties": {
+     "daysToExpiration": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "expiration": {
+      "type": "string"
+     },
+     "expirationType": {
+      "$ref": "#/components/schemas/ExpirationType"
+     },
+     "optionRoots": {
+      "type": "string"
+     },
+     "settlementType": {
+      "$ref": "#/components/schemas/SettlementType"
+     },
+     "standard": {
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "ExpirationChain": {
+    "properties": {
+     "expirationList": {
+      "items": {
+       "$ref": "#/components/schemas/Expiration"
+      },
+      "type": "array"
+     },
+     "status": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "ExpirationType": {
+    "description": "M for End Of Month Expiration Calendar Cycle. (To match the last business day of the month), Q for Quarterly expirations (last business day of the quarter month MAR/JUN/SEP/DEC), W for Weekly expiration (also called Friday Short Term Expirations) and S for Expires 3rd Friday of the month (also known as regular options).",
+    "enum": [
+     "M",
+     "Q",
+     "S",
+     "W"
+    ],
+    "type": "string"
+   },
+   "ExtendedMarket": {
+    "description": "Quote data for extended hours",
+    "properties": {
+     "askPrice": {
+      "description": "Extended market ask price",
+      "example": 124.85,
+      "format": "double",
+      "type": "number"
+     },
+     "askSize": {
+      "description": "Extended market ask size",
+      "example": 51771,
+      "format": "int32",
+      "type": "integer"
+     },
+     "bidPrice": {
+      "description": "Extended market bid price",
+      "example": 124.85,
+      "format": "double",
+      "type": "number"
+     },
+     "bidSize": {
+      "description": "Extended market bid size",
+      "example": 51771,
+      "format": "int32",
+      "type": "integer"
+     },
+     "lastPrice": {
+      "description": "Extended market last price",
+      "example": 124.85,
+      "format": "double",
+      "type": "number"
+     },
+     "lastSize": {
+      "description": "Regular market last size",
+      "example": 51771,
+      "format": "int32",
+      "type": "integer"
+     },
+     "mark": {
+      "description": "mark price",
+      "example": 1.1246,
+      "format": "double",
+      "type": "number"
+     },
+     "quoteTime": {
+      "description": "Extended market quote time in milliseconds since Epoch",
+      "example": 1621368000400,
+      "format": "int64",
+      "type": "integer"
+     },
+     "totalVolume": {
+      "description": "Total volume",
+      "example": 12345,
+      "format": "int64",
+      "type": "number"
+     },
+     "tradeTime": {
+      "description": "Extended market trade time in milliseconds since Epoch",
+      "example": 1621368000400,
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "ForexResponse": {
+    "description": "Quote info of Forex security",
+    "properties": {
+     "assetMainType": {
+      "$ref": "#/components/schemas/AssetMainType"
+     },
+     "quote": {
+      "$ref": "#/components/schemas/QuoteForex"
+     },
+     "realtime": {
+      "description": "is quote realtime",
+      "example": true,
+      "type": "boolean"
+     },
+     "reference": {
+      "$ref": "#/components/schemas/ReferenceForex"
+     },
+     "ssid": {
+      "description": "SSID of instrument",
+      "example": 1234567890,
+      "format": "int64",
+      "type": "integer"
+     },
+     "symbol": {
+      "description": "Symbol of instrument",
+      "example": "AAPL",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "FundStrategy": {
+    "description": "FundStrategy \"A\" - Active \"L\" - Leveraged \"P\" - Passive \"Q\" - Quantitative \"S\" - Short",
+    "enum": [
+     "A",
+     "L",
+     "P",
+     "Q",
+     "S",
+     null
+    ],
+    "nullable": true,
+    "type": "string"
+   },
+   "Fundamental": {
+    "description": "Fundamentals of a security",
+    "properties": {
+     "avg10DaysVolume": {
+      "description": "Average 10 day volume",
+      "format": "double",
+      "type": "number"
+     },
+     "avg1YearVolume": {
+      "description": "Average 1 day volume",
+      "format": "double",
+      "type": "number"
+     },
+     "declarationDate": {
+      "description": "Declaration date in yyyy-mm-ddThh:mm:ssZ",
+      "example": "2021-04-28T00:00:00Z",
+      "format": "date-time",
+      "pattern": "yyyy-MM-dd'T'HH:mm:ssZ",
+      "type": "string"
+     },
+     "divAmount": {
+      "description": "Dividend Amount",
+      "example": 0.88,
+      "format": "double",
+      "type": "number"
+     },
+     "divExDate": {
+      "description": "Dividend date in yyyy-mm-ddThh:mm:ssZ",
+      "example": "2021-05-07T00:00:00Z",
+      "format": "yyyy-MM-dd'T'HH:mm:ssZ",
+      "type": "string"
+     },
+     "divFreq": {
+      "$ref": "#/components/schemas/DivFreq"
+     },
+     "divPayAmount": {
+      "description": "Dividend Pay Amount",
+      "example": 0.22,
+      "format": "double",
+      "type": "number"
+     },
+     "divPayDate": {
+      "description": "Dividend pay date in yyyy-mm-ddThh:mm:ssZ",
+      "example": "2021-05-13T00:00:00Z",
+      "format": "date-time",
+      "pattern": "yyyy-MM-dd'T'HH:mm:ssZ",
+      "type": "string"
+     },
+     "divYield": {
+      "description": "Dividend yield",
+      "example": 0.7,
+      "format": "double",
+      "type": "number"
+     },
+     "eps": {
+      "description": "Earnings per Share",
+      "example": 4.45645,
+      "format": "double",
+      "type": "number"
+     },
+     "fundLeverageFactor": {
+      "description": "Fund Leverage Factor + > 0 <-",
+      "example": -1,
+      "format": "double",
+      "type": "number"
+     },
+     "fundStrategy": {
+      "$ref": "#/components/schemas/FundStrategy"
+     },
+     "nextDivExDate": {
+      "description": "Next Dividend date",
+      "example": "2021-02-12T00:00:00Z",
+      "format": "date-time",
+      "pattern": "yyyy-MM-dd'T'HH:mm:ssZ",
+      "type": "string"
+     },
+     "nextDivPayDate": {
+      "description": "Next Dividend pay date",
+      "example": "2021-02-12T00:00:00Z",
+      "format": "date-time",
+      "pattern": "yyyy-MM-dd'T'HH:mm:ssZ",
+      "type": "string"
+     },
+     "peRatio": {
+      "description": "P/E Ratio",
+      "example": 28.599,
+      "format": "double",
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "FundamentalInst": {
+    "properties": {
+     "avg10DaysVolume": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "avg1DayVolume": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "avg3MonthVolume": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "beta": {
+      "format": "double",
+      "type": "number"
+     },
+     "bookValuePerShare": {
+      "format": "double",
+      "type": "number"
+     },
+     "corpactionDate": {
+      "type": "string"
+     },
+     "currentRatio": {
+      "format": "double",
+      "type": "number"
+     },
+     "declarationDate": {
+      "type": "string"
+     },
+     "divGrowthRate3Year": {
+      "format": "double",
+      "type": "number"
+     },
+     "dividendAmount": {
+      "format": "double",
+      "type": "number"
+     },
+     "dividendDate": {
+      "type": "string"
+     },
+     "dividendFreq": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "dividendPayAmount": {
+      "format": "double",
+      "type": "number"
+     },
+     "dividendPayDate": {
+      "type": "string"
+     },
+     "dividendYield": {
+      "format": "double",
+      "type": "number"
+     },
+     "dtnVolume": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "eps": {
+      "format": "double",
+      "type": "number"
+     },
+     "epsChange": {
+      "format": "double",
+      "type": "number"
+     },
+     "epsChangePercentTTM": {
+      "format": "double",
+      "type": "number"
+     },
+     "epsChangeYear": {
+      "format": "double",
+      "type": "number"
+     },
+     "epsTTM": {
+      "format": "double",
+      "type": "number"
+     },
+     "fundLeverageFactor": {
+      "format": "double",
+      "type": "number"
+     },
+     "fundStrategy": {
+      "type": "string"
+     },
+     "grossMarginMRQ": {
+      "format": "double",
+      "type": "number"
+     },
+     "grossMarginTTM": {
+      "format": "double",
+      "type": "number"
+     },
+     "high52": {
+      "format": "double",
+      "type": "number"
+     },
+     "interestCoverage": {
+      "format": "double",
+      "type": "number"
+     },
+     "low52": {
+      "format": "double",
+      "type": "number"
+     },
+     "ltDebtToEquity": {
+      "format": "double",
+      "type": "number"
+     },
+     "marketCap": {
+      "format": "double",
+      "type": "number"
+     },
+     "marketCapFloat": {
+      "format": "double",
+      "type": "number"
+     },
+     "netProfitMarginMRQ": {
+      "format": "double",
+      "type": "number"
+     },
+     "netProfitMarginTTM": {
+      "format": "double",
+      "type": "number"
+     },
+     "nextDividendDate": {
+      "type": "string"
+     },
+     "nextDividendPayDate": {
+      "type": "string"
+     },
+     "operatingMarginMRQ": {
+      "format": "double",
+      "type": "number"
+     },
+     "operatingMarginTTM": {
+      "format": "double",
+      "type": "number"
+     },
+     "pbRatio": {
+      "format": "double",
+      "type": "number"
+     },
+     "pcfRatio": {
+      "format": "double",
+      "type": "number"
+     },
+     "peRatio": {
+      "format": "double",
+      "type": "number"
+     },
+     "pegRatio": {
+      "format": "double",
+      "type": "number"
+     },
+     "prRatio": {
+      "format": "double",
+      "type": "number"
+     },
+     "quickRatio": {
+      "format": "double",
+      "type": "number"
+     },
+     "returnOnAssets": {
+      "format": "double",
+      "type": "number"
+     },
+     "returnOnEquity": {
+      "format": "double",
+      "type": "number"
+     },
+     "returnOnInvestment": {
+      "format": "double",
+      "type": "number"
+     },
+     "revChangeIn": {
+      "format": "double",
+      "type": "number"
+     },
+     "revChangeTTM": {
+      "format": "double",
+      "type": "number"
+     },
+     "revChangeYear": {
+      "format": "double",
+      "type": "number"
+     },
+     "sharesOutstanding": {
+      "format": "double",
+      "type": "number"
+     },
+     "shortIntDayToCover": {
+      "format": "double",
+      "type": "number"
+     },
+     "shortIntToFloat": {
+      "format": "double",
+      "type": "number"
+     },
+     "symbol": {
+      "type": "string"
+     },
+     "totalDebtToCapital": {
+      "format": "double",
+      "type": "number"
+     },
+     "totalDebtToEquity": {
+      "format": "double",
+      "type": "number"
+     },
+     "vol10DayAvg": {
+      "format": "double",
+      "type": "number"
+     },
+     "vol1DayAvg": {
+      "format": "double",
+      "type": "number"
+     },
+     "vol3MonthAvg": {
+      "format": "double",
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "FutureOptionResponse": {
+    "description": "Quote info of Future Option security",
+    "properties": {
+     "assetMainType": {
+      "$ref": "#/components/schemas/AssetMainType"
+     },
+     "quote": {
+      "$ref": "#/components/schemas/QuoteFutureOption"
+     },
+     "realtime": {
+      "description": "is quote realtime",
+      "example": true,
+      "type": "boolean"
+     },
+     "reference": {
+      "$ref": "#/components/schemas/ReferenceFutureOption"
+     },
+     "ssid": {
+      "description": "SSID of instrument",
+      "example": 1234567890,
+      "format": "int64",
+      "type": "integer"
+     },
+     "symbol": {
+      "description": "Symbol of instrument",
+      "example": "AAPL",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "FutureResponse": {
+    "description": "Quote info of Future security",
+    "properties": {
+     "assetMainType": {
+      "$ref": "#/components/schemas/AssetMainType"
+     },
+     "quote": {
+      "$ref": "#/components/schemas/QuoteFuture"
+     },
+     "realtime": {
+      "description": "is quote realtime",
+      "example": true,
+      "type": "boolean"
+     },
+     "reference": {
+      "$ref": "#/components/schemas/ReferenceFuture"
+     },
+     "ssid": {
+      "description": "SSID of instrument",
+      "example": 1234567890,
+      "format": "int64",
+      "type": "integer"
+     },
+     "symbol": {
+      "description": "Symbol of instrument",
+      "example": "AAPL",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "Hours": {
+    "properties": {
+     "category": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     },
+     "exchange": {
+      "type": "string"
+     },
+     "isOpen": {
+      "type": "boolean"
+     },
+     "marketType": {
+      "enum": [
+       "BOND",
+       "EQUITY",
+       "ETF",
+       "EXTENDED",
+       "FOREX",
+       "FUTURE",
+       "FUTURE_OPTION",
+       "FUNDAMENTAL",
+       "INDEX",
+       "INDICATOR",
+       "MUTUAL_FUND",
+       "OPTION",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     },
+     "product": {
+      "type": "string"
+     },
+     "productName": {
+      "type": "string"
+     },
+     "sessionHours": {
+      "additionalProperties": {
+       "items": {
+        "$ref": "#/components/schemas/Interval"
+       },
+       "type": "array"
+      },
+      "type": "object"
+     }
+    },
+    "type": "object"
+   },
+   "IndexResponse": {
+    "description": "Quote info of Index security",
+    "properties": {
+     "assetMainType": {
+      "$ref": "#/components/schemas/AssetMainType"
+     },
+     "quote": {
+      "$ref": "#/components/schemas/QuoteIndex"
+     },
+     "realtime": {
+      "description": "is quote realtime",
+      "example": true,
+      "type": "boolean"
+     },
+     "reference": {
+      "$ref": "#/components/schemas/ReferenceIndex"
+     },
+     "ssid": {
+      "description": "SSID of instrument",
+      "example": 1234567890,
+      "format": "int64",
+      "type": "integer"
+     },
+     "symbol": {
+      "description": "Symbol of instrument",
+      "example": "AAPL",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "Instrument": {
+    "properties": {
+     "assetType": {
+      "enum": [
+       "BOND",
+       "EQUITY",
+       "ETF",
+       "EXTENDED",
+       "FOREX",
+       "FUTURE",
+       "FUTURE_OPTION",
+       "FUNDAMENTAL",
+       "INDEX",
+       "INDICATOR",
+       "MUTUAL_FUND",
+       "OPTION",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     },
+     "cusip": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "exchange": {
+      "type": "string"
+     },
+     "symbol": {
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "BOND",
+       "EQUITY",
+       "ETF",
+       "EXTENDED",
+       "FOREX",
+       "FUTURE",
+       "FUTURE_OPTION",
+       "FUNDAMENTAL",
+       "INDEX",
+       "INDICATOR",
+       "MUTUAL_FUND",
+       "OPTION",
+       "UNKNOWN"
+      ],
+      "type": "string",
+      "writeOnly": true
+     }
+    },
+    "type": "object"
+   },
+   "InstrumentResponse": {
+    "properties": {
+     "assetType": {
+      "enum": [
+       "BOND",
+       "EQUITY",
+       "ETF",
+       "EXTENDED",
+       "FOREX",
+       "FUTURE",
+       "FUTURE_OPTION",
+       "FUNDAMENTAL",
+       "INDEX",
+       "INDICATOR",
+       "MUTUAL_FUND",
+       "OPTION",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     },
+     "bondFactor": {
+      "type": "string"
+     },
+     "bondInstrumentInfo": {
+      "$ref": "#/components/schemas/Bond"
+     },
+     "bondMultiplier": {
+      "type": "string"
+     },
+     "bondPrice": {
+      "type": "number"
+     },
+     "cusip": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "exchange": {
+      "type": "string"
+     },
+     "fundamental": {
+      "$ref": "#/components/schemas/FundamentalInst"
+     },
+     "instrumentInfo": {
+      "$ref": "#/components/schemas/Instrument"
+     },
+     "symbol": {
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "BOND",
+       "EQUITY",
+       "ETF",
+       "EXTENDED",
+       "FOREX",
+       "FUTURE",
+       "FUTURE_OPTION",
+       "FUNDAMENTAL",
+       "INDEX",
+       "INDICATOR",
+       "MUTUAL_FUND",
+       "OPTION",
+       "UNKNOWN"
+      ],
+      "type": "string",
+      "writeOnly": true
+     }
+    },
+    "type": "object"
+   },
+   "Interval": {
+    "properties": {
+     "end": {
+      "type": "string"
+     },
+     "start": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "MutualFundAssetSubType": {
+    "description": "Asset Sub Type (only there if applicable)",
+    "enum": [
+     "OEF",
+     "CEF",
+     "MMF",
+     null
+    ],
+    "nullable": true,
+    "type": "string"
+   },
+   "MutualFundResponse": {
+    "description": "Quote info of MutualFund security",
+    "properties": {
+     "assetMainType": {
+      "$ref": "#/components/schemas/AssetMainType"
+     },
+     "assetSubType": {
+      "$ref": "#/components/schemas/MutualFundAssetSubType"
+     },
+     "fundamental": {
+      "$ref": "#/components/schemas/Fundamental"
+     },
+     "quote": {
+      "$ref": "#/components/schemas/QuoteMutualFund"
+     },
+     "realtime": {
+      "description": "is quote realtime",
+      "example": true,
+      "type": "boolean"
+     },
+     "reference": {
+      "$ref": "#/components/schemas/ReferenceMutualFund"
+     },
+     "ssid": {
+      "description": "SSID of instrument",
+      "example": 1234567890,
+      "format": "int64",
+      "type": "integer"
+     },
+     "symbol": {
+      "description": "Symbol of instrument",
+      "example": "AAPL",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "OptionChain": {
+    "properties": {
+     "callExpDateMap": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/OptionContractMap"
+      },
+      "type": "object"
+     },
+     "daysToExpiration": {
+      "format": "double",
+      "type": "number"
+     },
+     "interestRate": {
+      "format": "double",
+      "type": "number"
+     },
+     "interval": {
+      "format": "double",
+      "type": "number"
+     },
+     "isDelayed": {
+      "type": "boolean"
+     },
+     "isIndex": {
+      "type": "boolean"
+     },
+     "putExpDateMap": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/OptionContractMap"
+      },
+      "type": "object"
+     },
+     "status": {
+      "type": "string"
+     },
+     "strategy": {
+      "enum": [
+       "SINGLE",
+       "ANALYTICAL",
+       "COVERED",
+       "VERTICAL",
+       "CALENDAR",
+       "STRANGLE",
+       "STRADDLE",
+       "BUTTERFLY",
+       "CONDOR",
+       "DIAGONAL",
+       "COLLAR",
+       "ROLL"
+      ],
+      "type": "string"
+     },
+     "symbol": {
+      "type": "string"
+     },
+     "underlying": {
+      "$ref": "#/components/schemas/Underlying"
+     },
+     "underlyingPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "volatility": {
+      "format": "double",
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "OptionContract": {
+    "properties": {
+     "askPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "askSize": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "bidPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "bidSize": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "closePrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "daysToExpiration": {
+      "format": "int",
+      "type": "number"
+     },
+     "deliverableNote": {
+      "type": "string"
+     },
+     "delta": {
+      "format": "double",
+      "type": "number"
+     },
+     "description": {
+      "type": "string"
+     },
+     "exchangeName": {
+      "type": "string"
+     },
+     "expirationDate": {
+      "type": "string"
+     },
+     "expirationType": {
+      "$ref": "#/components/schemas/ExpirationType"
+     },
+     "gamma": {
+      "format": "double",
+      "type": "number"
+     },
+     "highPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "intrinsicValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "isInTheMoney": {
+      "type": "boolean"
+     },
+     "isIndexOption": {
+      "type": "boolean"
+     },
+     "isMini": {
+      "type": "boolean"
+     },
+     "isNonStandard": {
+      "type": "boolean"
+     },
+     "isPennyPilot": {
+      "type": "boolean"
+     },
+     "lastPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "lastSize": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "lastTradingDay": {
+      "format": "long",
+      "type": "number"
+     },
+     "lowPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "markChange": {
+      "format": "double",
+      "type": "number"
+     },
+     "markPercentChange": {
+      "format": "double",
+      "type": "number"
+     },
+     "markPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "multiplier": {
+      "format": "double",
+      "type": "number"
+     },
+     "netChange": {
+      "format": "double",
+      "type": "number"
+     },
+     "openInterest": {
+      "format": "double",
+      "type": "number"
+     },
+     "openPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "optionDeliverablesList": {
+      "items": {
+       "$ref": "#/components/schemas/OptionDeliverables"
+      },
+      "type": "array"
+     },
+     "optionRoot": {
+      "type": "string"
+     },
+     "percentChange": {
+      "format": "double",
+      "type": "number"
+     },
+     "putCall": {
+      "enum": [
+       "PUT",
+       "CALL"
+      ],
+      "type": "string"
+     },
+     "quoteTimeInLong": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "rho": {
+      "format": "double",
+      "type": "number"
+     },
+     "settlementType": {
+      "$ref": "#/components/schemas/SettlementType"
+     },
+     "strikePrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "symbol": {
+      "type": "string"
+     },
+     "theoreticalOptionValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "theoreticalVolatility": {
+      "format": "double",
+      "type": "number"
+     },
+     "theta": {
+      "format": "double",
+      "type": "number"
+     },
+     "timeValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "totalVolume": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "tradeDate": {
+      "format": "integer",
+      "type": "number"
+     },
+     "tradeTimeInLong": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "vega": {
+      "format": "double",
+      "type": "number"
+     },
+     "volatility": {
+      "format": "double",
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "OptionContractMap": {
+    "additionalProperties": {
+     "$ref": "#/components/schemas/OptionContract"
+    },
+    "type": "object"
+   },
+   "OptionDeliverables": {
+    "properties": {
+     "assetType": {
+      "type": "string"
+     },
+     "currencyType": {
+      "type": "string"
+     },
+     "deliverableUnits": {
+      "type": "string"
+     },
+     "symbol": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "OptionResponse": {
+    "description": "Quote info of Option security",
+    "properties": {
+     "assetMainType": {
+      "$ref": "#/components/schemas/AssetMainType"
+     },
+     "quote": {
+      "$ref": "#/components/schemas/QuoteOption"
+     },
+     "realtime": {
+      "description": "is quote realtime",
+      "example": true,
+      "type": "boolean"
+     },
+     "reference": {
+      "$ref": "#/components/schemas/ReferenceOption"
+     },
+     "ssid": {
+      "description": "SSID of instrument",
+      "example": 1234567890,
+      "format": "int64",
+      "type": "integer"
+     },
+     "symbol": {
+      "description": "Symbol of instrument",
+      "example": "AAPL",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "QuoteEquity": {
+    "description": "Quote data of Equity security",
+    "properties": {
+     "52WeekHigh": {
+      "description": "Higest price traded in the past 12 months, or 52 weeks",
+      "example": 145.09,
+      "format": "double",
+      "type": "number"
+     },
+     "52WeekLow": {
+      "description": "Lowest price traded in the past 12 months, or 52 weeks",
+      "example": 77.581,
+      "format": "double",
+      "type": "number"
+     },
+     "askMICId": {
+      "description": "ask MIC code",
+      "example": "XNYS",
+      "type": "string"
+     },
+     "askPrice": {
+      "description": "Current Best Ask Price",
+      "example": 124.63,
+      "format": "double",
+      "type": "number"
+     },
+     "askSize": {
+      "description": "Number of shares for ask",
+      "example": 700,
+      "format": "int32",
+      "type": "integer"
+     },
+     "askTime": {
+      "description": "Last ask time in milliseconds since Epoch",
+      "example": 1621376892336,
+      "format": "int64",
+      "type": "integer"
+     },
+     "bidMICId": {
+      "description": "bid MIC code",
+      "example": "XNYS",
+      "type": "string"
+     },
+     "bidPrice": {
+      "description": "Current Best Bid Price",
+      "example": 124.6,
+      "format": "double",
+      "type": "number"
+     },
+     "bidSize": {
+      "description": "Number of shares for bid",
+      "example": 300,
+      "format": "int32",
+      "type": "integer"
+     },
+     "bidTime": {
+      "description": "Last bid time in milliseconds since Epoch",
+      "example": 1621376892336,
+      "format": "int64",
+      "type": "integer"
+     },
+     "closePrice": {
+      "description": "Previous day's closing price",
+      "example": 126.27,
+      "format": "double",
+      "type": "number"
+     },
+     "highPrice": {
+      "description": "Day's high trade price",
+      "example": 126.99,
+      "format": "double",
+      "type": "number"
+     },
+     "lastMICId": {
+      "description": "Last MIC Code",
+      "example": "XNYS",
+      "type": "string"
+     },
+     "lastPrice": {
+      "example": 122.3,
+      "format": "double",
+      "type": "number"
+     },
+     "lastSize": {
+      "description": "Number of shares traded with last trade",
+      "example": 100,
+      "format": "int32",
+      "type": "integer"
+     },
+     "lowPrice": {
+      "description": "Day's low trade price",
+      "format": "double",
+      "type": "number"
+     },
+     "mark": {
+      "description": "Mark price",
+      "example": 52.93,
+      "format": "double",
+      "type": "number"
+     },
+     "markChange": {
+      "description": "Mark Price change",
+      "example": -0.01,
+      "format": "double",
+      "type": "number"
+     },
+     "markPercentChange": {
+      "description": "Mark Price percent change",
+      "example": -0.0189,
+      "format": "double",
+      "type": "number"
+     },
+     "netChange": {
+      "description": "Current Last-Prev Close",
+      "example": -0.04,
+      "format": "double",
+      "type": "number"
+     },
+     "netPercentChange": {
+      "description": "Net Percentage Change",
+      "example": -0.0756,
+      "format": "double",
+      "type": "number"
+     },
+     "openPrice": {
+      "description": "Price at market open",
+      "example": 52.8,
+      "format": "double",
+      "type": "number"
+     },
+     "quoteTime": {
+      "description": "Last quote time in milliseconds since Epoch",
+      "example": 1621376892336,
+      "format": "int64",
+      "type": "integer"
+     },
+     "securityStatus": {
+      "description": "Status of security",
+      "example": "Normal",
+      "type": "string"
+     },
+     "totalVolume": {
+      "description": "Aggregated shares traded throughout the day, including pre/post market hours.",
+      "example": 20171188,
+      "format": "int64",
+      "type": "integer"
+     },
+     "tradeTime": {
+      "description": "Last trade time in milliseconds since Epoch",
+      "example": 1621376731304,
+      "format": "int64",
+      "type": "integer"
+     },
+     "volatility": {
+      "description": "Option Risk/Volatility Measurement",
+      "example": 0.0094,
+      "format": "double",
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "QuoteError": {
+    "description": "Partial or Custom errors per request",
+    "properties": {
+     "invalidCusips": {
+      "description": "list of invalid cusips from request",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "invalidSSIDs": {
+      "description": "list of invalid SSIDs from request",
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "invalidSymbols": {
+      "description": "list of invalid symbols from request",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "QuoteForex": {
+    "description": "Quote data of Forex security",
+    "properties": {
+     "52WeekHigh": {
+      "description": "Higest price traded in the past 12 months, or 52 weeks",
+      "example": 145.09,
+      "format": "double",
+      "type": "number"
+     },
+     "52WeekLow": {
+      "description": "Lowest price traded in the past 12 months, or 52 weeks",
+      "example": 77.581,
+      "format": "double",
+      "type": "number"
+     },
+     "askPrice": {
+      "description": "Current Best Ask Price",
+      "example": 124.63,
+      "format": "double",
+      "type": "number"
+     },
+     "askSize": {
+      "description": "Number of shares for ask",
+      "example": 700,
+      "format": "int32",
+      "type": "integer"
+     },
+     "bidPrice": {
+      "description": "Current Best Bid Price",
+      "example": 124.6,
+      "format": "double",
+      "type": "number"
+     },
+     "bidSize": {
+      "description": "Number of shares for bid",
+      "example": 300,
+      "format": "int32",
+      "type": "integer"
+     },
+     "closePrice": {
+      "description": "Previous day's closing price",
+      "example": 126.27,
+      "format": "double",
+      "type": "number"
+     },
+     "highPrice": {
+      "description": "Day's high trade price",
+      "example": 126.99,
+      "format": "double",
+      "type": "number"
+     },
+     "lastPrice": {
+      "example": 122.3,
+      "format": "double",
+      "type": "number"
+     },
+     "lastSize": {
+      "description": "Number of shares traded with last trade",
+      "example": 100,
+      "format": "int32",
+      "type": "integer"
+     },
+     "lowPrice": {
+      "description": "Day's low trade price",
+      "example": 52.74,
+      "format": "double",
+      "type": "number"
+     },
+     "mark": {
+      "description": "Mark price",
+      "example": 52.93,
+      "format": "double",
+      "type": "number"
+     },
+     "netChange": {
+      "description": "Current Last-Prev Close",
+      "example": -0.04,
+      "format": "double",
+      "type": "number"
+     },
+     "netPercentChange": {
+      "description": "Net Percentage Change",
+      "example": -0.0756,
+      "format": "double",
+      "type": "number"
+     },
+     "openPrice": {
+      "description": "Price at market open",
+      "example": 52.8,
+      "format": "double",
+      "type": "number"
+     },
+     "quoteTime": {
+      "description": "Last quote time in milliseconds since Epoch",
+      "example": 1621376892336,
+      "format": "int64",
+      "type": "integer"
+     },
+     "securityStatus": {
+      "description": "Status of security",
+      "example": "Normal",
+      "type": "string"
+     },
+     "tick": {
+      "description": "Tick Price",
+      "example": 0,
+      "format": "double",
+      "type": "number"
+     },
+     "tickAmount": {
+      "description": "Tick Amount",
+      "example": 0,
+      "format": "double",
+      "type": "number"
+     },
+     "totalVolume": {
+      "description": "Aggregated shares traded throughout the day, including pre/post market hours.",
+      "example": 20171188,
+      "format": "int64",
+      "type": "integer"
+     },
+     "tradeTime": {
+      "description": "Last trade time in milliseconds since Epoch",
+      "example": 1621376731304,
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "QuoteFuture": {
+    "description": "Quote data of Future security",
+    "properties": {
+     "askMICId": {
+      "description": "ask MIC code",
+      "example": "XNYS",
+      "type": "string"
+     },
+     "askPrice": {
+      "description": "Current Best Ask Price",
+      "example": 4083.25,
+      "format": "double",
+      "type": "number"
+     },
+     "askSize": {
+      "description": "Number of shares for ask",
+      "example": 36,
+      "format": "int32",
+      "type": "integer"
+     },
+     "askTime": {
+      "description": "Last ask time in milliseconds since Epoch",
+      "example": 1621376892336,
+      "format": "int64",
+      "type": "integer"
+     },
+     "bidMICId": {
+      "description": "bid MIC code",
+      "example": "XNYS",
+      "type": "string"
+     },
+     "bidPrice": {
+      "description": "Current Best Bid Price",
+      "example": 4083,
+      "format": "double",
+      "type": "number"
+     },
+     "bidSize": {
+      "description": "Number of shares for bid",
+      "example": 18,
+      "format": "int32",
+      "type": "integer"
+     },
+     "bidTime": {
+      "description": "Last bid time in milliseconds since Epoch",
+      "example": 1621376892336,
+      "format": "int64",
+      "type": "integer"
+     },
+     "closePrice": {
+      "description": "Previous day's closing price",
+      "example": 4123,
+      "format": "double",
+      "type": "number"
+     },
+     "futurePercentChange": {
+      "description": "Net Percentage Change",
+      "example": -0.0756,
+      "format": "double",
+      "type": "number"
+     },
+     "highPrice": {
+      "description": "Day's high trade price",
+      "example": 4123,
+      "format": "double",
+      "type": "number"
+     },
+     "lastMICId": {
+      "description": "Last MIC Code",
+      "example": "XNYS",
+      "type": "string"
+     },
+     "lastPrice": {
+      "example": 4083,
+      "format": "double",
+      "type": "number"
+     },
+     "lastSize": {
+      "description": "Number of shares traded with last trade",
+      "example": 7,
+      "format": "int32",
+      "type": "integer"
+     },
+     "lowPrice": {
+      "description": "Day's low trade price",
+      "example": 4075.5,
+      "format": "double",
+      "type": "number"
+     },
+     "mark": {
+      "description": "Mark price",
+      "example": 4083,
+      "format": "double",
+      "type": "number"
+     },
+     "netChange": {
+      "description": "Current Last-Prev Close",
+      "example": -40,
+      "format": "double",
+      "type": "number"
+     },
+     "openInterest": {
+      "description": "Open interest",
+      "example": 2517139,
+      "format": "int32",
+      "type": "integer"
+     },
+     "openPrice": {
+      "description": "Price at market open",
+      "example": 4114,
+      "format": "double",
+      "type": "number"
+     },
+     "quoteTime": {
+      "description": "Last quote time in milliseconds since Epoch",
+      "example": 1621427004585,
+      "format": "int64",
+      "type": "integer"
+     },
+     "quotedInSession": {
+      "description": "quoted during trading session",
+      "example": false,
+      "type": "boolean"
+     },
+     "securityStatus": {
+      "description": "Status of security",
+      "example": "Normal",
+      "type": "string"
+     },
+     "settleTime": {
+      "description": "settlement time in milliseconds since Epoch",
+      "example": 1621376892336,
+      "format": "int64",
+      "type": "integer"
+     },
+     "tick": {
+      "description": "Tick Price",
+      "example": 0.25,
+      "format": "double",
+      "type": "number"
+     },
+     "tickAmount": {
+      "description": "Tick Amount",
+      "example": 12.5,
+      "format": "double",
+      "type": "number"
+     },
+     "totalVolume": {
+      "description": "Aggregated shares traded throughout the day, including pre/post market hours.",
+      "example": 20171188,
+      "format": "int64",
+      "type": "integer"
+     },
+     "tradeTime": {
+      "description": "Last trade time in milliseconds since Epoch",
+      "example": 1621376731304,
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "QuoteFutureOption": {
+    "description": "Quote data of Option security",
+    "properties": {
+     "askMICId": {
+      "description": "ask MIC code",
+      "example": "XNYS",
+      "type": "string"
+     },
+     "askPrice": {
+      "description": "Current Best Ask Price",
+      "example": 124.63,
+      "format": "double",
+      "type": "number"
+     },
+     "askSize": {
+      "description": "Number of shares for ask",
+      "example": 700,
+      "format": "int32",
+      "type": "integer"
+     },
+     "bidMICId": {
+      "description": "bid MIC code",
+      "example": "XNYS",
+      "type": "string"
+     },
+     "bidPrice": {
+      "description": "Current Best Bid Price",
+      "example": 124.6,
+      "format": "double",
+      "type": "number"
+     },
+     "bidSize": {
+      "description": "Number of shares for bid",
+      "example": 300,
+      "format": "int32",
+      "type": "integer"
+     },
+     "closePrice": {
+      "description": "Previous day's closing price",
+      "example": 126.27,
+      "format": "double",
+      "type": "number"
+     },
+     "highPrice": {
+      "description": "Day's high trade price",
+      "example": 126.99,
+      "format": "double",
+      "type": "number"
+     },
+     "lastMICId": {
+      "description": "Last MIC Code",
+      "example": "XNYS",
+      "type": "string"
+     },
+     "lastPrice": {
+      "example": 122.3,
+      "format": "double",
+      "type": "number"
+     },
+     "lastSize": {
+      "description": "Number of shares traded with last trade",
+      "example": 100,
+      "format": "int32",
+      "type": "integer"
+     },
+     "lowPrice": {
+      "description": "Day's low trade price",
+      "example": 52.74,
+      "format": "double",
+      "type": "number"
+     },
+     "mark": {
+      "description": "Mark price",
+      "example": 52.93,
+      "format": "double",
+      "type": "number"
+     },
+     "markChange": {
+      "description": "Mark Price change",
+      "example": -0.04,
+      "format": "double",
+      "type": "number"
+     },
+     "netChange": {
+      "description": "Current Last-Prev Close",
+      "example": -0.04,
+      "format": "double",
+      "type": "number"
+     },
+     "netPercentChange": {
+      "description": "Net Percentage Change",
+      "example": -0.0756,
+      "format": "double",
+      "type": "number"
+     },
+     "openInterest": {
+      "description": "Open Interest",
+      "example": 317,
+      "format": "int32",
+      "type": "integer"
+     },
+     "openPrice": {
+      "description": "Price at market open",
+      "example": 52.8,
+      "format": "double",
+      "type": "number"
+     },
+     "quoteTime": {
+      "description": "Last quote time in milliseconds since Epoch",
+      "example": 1621376892336,
+      "format": "int64",
+      "type": "integer"
+     },
+     "securityStatus": {
+      "description": "Status of security",
+      "example": "Normal",
+      "type": "string"
+     },
+     "settlemetPrice": {
+      "description": "Price at market open",
+      "example": 52.8,
+      "format": "double",
+      "type": "number"
+     },
+     "tick": {
+      "description": "Tick Price",
+      "example": 0,
+      "format": "double",
+      "type": "number"
+     },
+     "tickAmount": {
+      "description": "Tick Amount",
+      "example": 0,
+      "format": "double",
+      "type": "number"
+     },
+     "totalVolume": {
+      "description": "Aggregated shares traded throughout the day, including pre/post market hours.",
+      "example": 20171188,
+      "format": "int64",
+      "type": "integer"
+     },
+     "tradeTime": {
+      "description": "Last trade time in milliseconds since Epoch",
+      "example": 1621376731304,
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "QuoteIndex": {
+    "description": "Quote data of Index security",
+    "properties": {
+     "52WeekHigh": {
+      "description": "Higest price traded in the past 12 months, or 52 weeks",
+      "example": 145.09,
+      "format": "double",
+      "type": "number"
+     },
+     "52WeekLow": {
+      "description": "Lowest price traded in the past 12 months, or 52 weeks",
+      "example": 77.581,
+      "format": "double",
+      "type": "number"
+     },
+     "closePrice": {
+      "description": "Previous day's closing price",
+      "example": 126.27,
+      "format": "double",
+      "type": "number"
+     },
+     "highPrice": {
+      "description": "Day's high trade price",
+      "example": 126.99,
+      "format": "double",
+      "type": "number"
+     },
+     "lastPrice": {
+      "example": 122.3,
+      "format": "double",
+      "type": "number"
+     },
+     "lowPrice": {
+      "description": "Day's low trade price",
+      "example": 52.74,
+      "format": "double",
+      "type": "number"
+     },
+     "netChange": {
+      "description": "Current Last-Prev Close",
+      "example": -0.04,
+      "format": "double",
+      "type": "number"
+     },
+     "netPercentChange": {
+      "description": "Net Percentage Change",
+      "example": -0.0756,
+      "format": "double",
+      "type": "number"
+     },
+     "openPrice": {
+      "description": "Price at market open",
+      "example": 52.8,
+      "format": "double",
+      "type": "number"
+     },
+     "securityStatus": {
+      "description": "Status of security",
+      "example": "Normal",
+      "type": "string"
+     },
+     "totalVolume": {
+      "description": "Aggregated shares traded throughout the day, including pre/post market hours.",
+      "example": 20171188,
+      "format": "int64",
+      "type": "integer"
+     },
+     "tradeTime": {
+      "description": "Last trade time in milliseconds since Epoch",
+      "example": 1621376731304,
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "QuoteMutualFund": {
+    "description": "Quote data of Mutual Fund security",
+    "properties": {
+     "52WeekHigh": {
+      "description": "Higest price traded in the past 12 months, or 52 weeks",
+      "example": 145.09,
+      "format": "double",
+      "type": "number"
+     },
+     "52WeekLow": {
+      "description": "Lowest price traded in the past 12 months, or 52 weeks",
+      "example": 77.581,
+      "format": "double",
+      "type": "number"
+     },
+     "closePrice": {
+      "description": "Previous day's closing price",
+      "example": 126.27,
+      "format": "double",
+      "type": "number"
+     },
+     "nAV": {
+      "description": "Net Asset Value",
+      "example": 126.99,
+      "format": "double",
+      "type": "number"
+     },
+     "netChange": {
+      "description": "Current Last-Prev Close",
+      "example": -0.04,
+      "format": "double",
+      "type": "number"
+     },
+     "netPercentChange": {
+      "description": "Net Percentage Change",
+      "example": -0.0756,
+      "format": "double",
+      "type": "number"
+     },
+     "securityStatus": {
+      "description": "Status of security",
+      "example": "Normal",
+      "type": "string"
+     },
+     "totalVolume": {
+      "description": "Aggregated shares traded throughout the day, including pre/post market hours.",
+      "example": 20171188,
+      "format": "int64",
+      "type": "integer"
+     },
+     "tradeTime": {
+      "description": "Last trade time in milliseconds since Epoch",
+      "example": 1621376731304,
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "QuoteOption": {
+    "description": "Quote data of Option security",
+    "properties": {
+     "52WeekHigh": {
+      "description": "Higest price traded in the past 12 months, or 52 weeks",
+      "example": 145.09,
+      "format": "double",
+      "type": "number"
+     },
+     "52WeekLow": {
+      "description": "Lowest price traded in the past 12 months, or 52 weeks",
+      "example": 77.581,
+      "format": "double",
+      "type": "number"
+     },
+     "askPrice": {
+      "description": "Current Best Ask Price",
+      "example": 124.63,
+      "format": "double",
+      "type": "number"
+     },
+     "askSize": {
+      "description": "Number of shares for ask",
+      "example": 700,
+      "format": "int32",
+      "type": "integer"
+     },
+     "bidPrice": {
+      "description": "Current Best Bid Price",
+      "example": 124.6,
+      "format": "double",
+      "type": "number"
+     },
+     "bidSize": {
+      "description": "Number of shares for bid",
+      "example": 300,
+      "format": "int32",
+      "type": "integer"
+     },
+     "closePrice": {
+      "description": "Previous day's closing price",
+      "example": 126.27,
+      "format": "double",
+      "type": "number"
+     },
+     "delta": {
+      "description": "Delta Value",
+      "example": -0.0407,
+      "format": "double",
+      "type": "number"
+     },
+     "gamma": {
+      "description": "Gamma Value",
+      "example": 0.0001,
+      "format": "double",
+      "type": "number"
+     },
+     "highPrice": {
+      "description": "Day's high trade price",
+      "example": 126.99,
+      "format": "double",
+      "type": "number"
+     },
+     "impliedYield": {
+      "description": "Implied Yield",
+      "example": -0.0067,
+      "format": "double",
+      "type": "number"
+     },
+     "indAskPrice": {
+      "description": "Indicative Ask Price applicable only for Indicative Option Symbols",
+      "example": 126.99,
+      "format": "double",
+      "type": "number"
+     },
+     "indBidPrice": {
+      "description": "Indicative Bid Price applicable only for Indicative Option Symbols",
+      "example": 126.99,
+      "format": "double",
+      "type": "number"
+     },
+     "indQuoteTime": {
+      "description": "Indicative Quote Time in milliseconds since Epoch applicable only for Indicative Option Symbols",
+      "example": 126.99,
+      "format": "int64",
+      "type": "integer"
+     },
+     "lastPrice": {
+      "example": 122.3,
+      "format": "double",
+      "type": "number"
+     },
+     "lastSize": {
+      "description": "Number of shares traded with last trade",
+      "example": 100,
+      "format": "int32",
+      "type": "integer"
+     },
+     "lowPrice": {
+      "description": "Day's low trade price",
+      "example": 52.74,
+      "format": "double",
+      "type": "number"
+     },
+     "mark": {
+      "description": "Mark price",
+      "example": 52.93,
+      "format": "double",
+      "type": "number"
+     },
+     "markChange": {
+      "description": "Mark Price change",
+      "example": -0.01,
+      "format": "double",
+      "type": "number"
+     },
+     "markPercentChange": {
+      "description": "Mark Price percent change",
+      "example": -0.0189,
+      "format": "double",
+      "type": "number"
+     },
+     "moneyIntrinsicValue": {
+      "description": "Money Intrinsic Value",
+      "example": -947.96,
+      "format": "double",
+      "type": "number"
+     },
+     "netChange": {
+      "description": "Current Last-Prev Close",
+      "example": -0.04,
+      "format": "double",
+      "type": "number"
+     },
+     "netPercentChange": {
+      "description": "Net Percentage Change",
+      "example": -0.0756,
+      "format": "double",
+      "type": "number"
+     },
+     "openInterest": {
+      "description": "Open Interest",
+      "example": 317,
+      "format": "double",
+      "type": "number"
+     },
+     "openPrice": {
+      "description": "Price at market open",
+      "example": 52.8,
+      "format": "double",
+      "type": "number"
+     },
+     "quoteTime": {
+      "description": "Last quote time in milliseconds since Epoch",
+      "example": 1621376892336,
+      "format": "int64",
+      "type": "integer"
+     },
+     "rho": {
+      "description": "Rho Value",
+      "example": -0.3732,
+      "format": "double",
+      "type": "number"
+     },
+     "securityStatus": {
+      "description": "Status of security",
+      "example": "Normal",
+      "type": "string"
+     },
+     "theoreticalOptionValue": {
+      "description": "Theoretical option Value",
+      "example": 12.275,
+      "format": "double",
+      "type": "number"
+     },
+     "theta": {
+      "description": "Theta Value",
+      "example": -0.315,
+      "format": "double",
+      "type": "number"
+     },
+     "timeValue": {
+      "description": "Time Value",
+      "example": 12.22,
+      "format": "double",
+      "type": "number"
+     },
+     "totalVolume": {
+      "description": "Aggregated shares traded throughout the day, including pre/post market hours.",
+      "example": 20171188,
+      "format": "int64",
+      "type": "integer"
+     },
+     "tradeTime": {
+      "description": "Last trade time in milliseconds since Epoch",
+      "example": 1621376731304,
+      "format": "int64",
+      "type": "integer"
+     },
+     "underlyingPrice": {
+      "description": "Underlying Price",
+      "example": 3247.96,
+      "format": "double",
+      "type": "number"
+     },
+     "vega": {
+      "description": "Vega Value",
+      "example": 1.4455,
+      "format": "double",
+      "type": "number"
+     },
+     "volatility": {
+      "description": "Option Risk/Volatility Measurement",
+      "example": 0.0094,
+      "format": "double",
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "QuoteRequest": {
+    "description": "Request one or more quote data in POST body",
+    "properties": {
+     "cusips": {
+      "description": "List of cusip, max of 500 of symbols+cusip+ssids",
+      "example": [
+       808524680,
+       594918104
+      ],
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "fields": {
+      "description": "comma separated list of nodes in each quote<br/> possible values are quote,fundamental,reference,extended,regular. Dont send this attribute for full response.",
+      "example": "quote,reference",
+      "type": "string"
+     },
+     "indicative": {
+      "description": "Include indicative symbol quotes for all ETF symbols in request. If ETF symbol ABC is in request and indicative=true API will return quotes for ABC and its corresponding indicative quote for $ABC.IV",
+      "enum": [
+       true,
+       false
+      ],
+      "example": true,
+      "type": "boolean"
+     },
+     "realtime": {
+      "description": "Get realtime quotes and skip entitlement check",
+      "enum": [
+       true,
+       false
+      ],
+      "example": true,
+      "type": "boolean"
+     },
+     "ssids": {
+      "description": "List of Schwab securityid[SSID], max of 500 of symbols+cusip+ssids",
+      "example": [
+       1516105793,
+       34621523
+      ],
+      "items": {
+       "format": "int64",
+       "maximum": 9999999999,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "symbols": {
+      "description": "List of symbols, max of 500 of symbols+cusip+ssids",
+      "example": [
+       "MRAD",
+       "EATOF",
+       "EBIZ",
+       "AAPL",
+       "BAC",
+       "AAAHX",
+       "AAAIX",
+       "$DJI",
+       "$SPX",
+       "MVEN",
+       "SOBS",
+       "TOITF",
+       "CNSWF",
+       "AMZN  230317C01360000",
+       "DJX   231215C00290000",
+       "/ESH23",
+       "./ADUF23C0.55",
+       "AUD/CAD"
+      ],
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "QuoteResponse": {
+    "additionalProperties": {
+     "$ref": "#/components/schemas/QuoteResponseObject"
+    },
+    "description": "a (symbol, QuoteResponse) map. `SCHW`is an example key",
+    "type": "object"
+   },
+   "QuoteResponseObject": {
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/EquityResponse"
+     },
+     {
+      "$ref": "#/components/schemas/OptionResponse"
+     },
+     {
+      "$ref": "#/components/schemas/ForexResponse"
+     },
+     {
+      "$ref": "#/components/schemas/FutureResponse"
+     },
+     {
+      "$ref": "#/components/schemas/FutureOptionResponse"
+     },
+     {
+      "$ref": "#/components/schemas/IndexResponse"
+     },
+     {
+      "$ref": "#/components/schemas/MutualFundResponse"
+     },
+     {
+      "$ref": "#/components/schemas/QuoteError"
+     }
+    ],
+    "type": "object"
+   },
+   "QuoteType": {
+    "description": "NBBO - realtime, NFL - Non-fee liable quote.",
+    "enum": [
+     "NBBO",
+     "NFL",
+     null
+    ],
+    "nullable": true,
+    "type": "string"
+   },
+   "ReferenceEquity": {
+    "description": "Reference data of Equity security",
+    "properties": {
+     "cusip": {
+      "description": "CUSIP of Instrument",
+      "example": "A23456789",
+      "type": "string"
+     },
+     "description": {
+      "description": "Description of Instrument",
+      "example": "Apple Inc. - Common Stock",
+      "type": "string"
+     },
+     "exchange": {
+      "description": "Exchange Code",
+      "example": "q",
+      "type": "string"
+     },
+     "exchangeName": {
+      "description": "Exchange Name",
+      "type": "string"
+     },
+     "fsiDesc": {
+      "description": "FSI Desc",
+      "maxLength": 50,
+      "type": "string"
+     },
+     "htbQuantity": {
+      "description": "Hard to borrow quantity.",
+      "example": 100,
+      "format": "int32",
+      "type": "integer"
+     },
+     "htbRate": {
+      "description": "Hard to borrow rate.",
+      "example": 4.5,
+      "format": "double",
+      "type": "number"
+     },
+     "isHardToBorrow": {
+      "description": "is Hard to borrow security.",
+      "example": false,
+      "type": "boolean"
+     },
+     "isShortable": {
+      "description": "is shortable security.",
+      "example": false,
+      "type": "boolean"
+     },
+     "otcMarketTier": {
+      "description": "OTC Market Tier",
+      "maxLength": 10,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "ReferenceForex": {
+    "description": "Reference data of Forex security",
+    "properties": {
+     "description": {
+      "description": "Description of Instrument",
+      "example": "Euro/USDollar Spot",
+      "type": "string"
+     },
+     "exchange": {
+      "description": "Exchange Code",
+      "example": "q",
+      "type": "string"
+     },
+     "exchangeName": {
+      "description": "Exchange Name",
+      "type": "string"
+     },
+     "isTradable": {
+      "description": "is FOREX tradable",
+      "example": true,
+      "type": "boolean"
+     },
+     "marketMaker": {
+      "description": "Market marker",
+      "type": "string"
+     },
+     "product": {
+      "description": "Product name",
+      "example": null,
+      "type": "string"
+     },
+     "tradingHours": {
+      "description": "Trading hours",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "ReferenceFuture": {
+    "description": "Reference data of Future security",
+    "properties": {
+     "description": {
+      "description": "Description of Instrument",
+      "example": "E-mini S&P 500 Index Futures,Jun-2021,ETH",
+      "type": "string"
+     },
+     "exchange": {
+      "description": "Exchange Code",
+      "example": "q",
+      "type": "string"
+     },
+     "exchangeName": {
+      "description": "Exchange Name",
+      "type": "string"
+     },
+     "futureActiveSymbol": {
+      "description": "Active symbol",
+      "example": "/ESM21",
+      "type": "string"
+     },
+     "futureExpirationDate": {
+      "description": "Future expiration date in milliseconds since epoch",
+      "example": 1623988800000,
+      "format": "int64",
+      "type": "number"
+     },
+     "futureIsActive": {
+      "description": "Future is active",
+      "example": true,
+      "type": "boolean"
+     },
+     "futureMultiplier": {
+      "description": "Future multiplier",
+      "example": 50,
+      "format": "double",
+      "type": "number"
+     },
+     "futurePriceFormat": {
+      "description": "Price format",
+      "example": "D,D",
+      "type": "string"
+     },
+     "futureSettlementPrice": {
+      "description": "Future Settlement Price",
+      "example": 4123,
+      "format": "double",
+      "type": "number"
+     },
+     "futureTradingHours": {
+      "description": "Trading Hours",
+      "example": "GLBX(de=1640;0=-1700151515301600;1=r-17001515r15301600d-15551640;7=d-16401555)",
+      "type": "string"
+     },
+     "product": {
+      "description": "Futures product symbol",
+      "example": "/ES",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "ReferenceFutureOption": {
+    "description": "Reference data of Future Option security",
+    "properties": {
+     "contractType": {
+      "$ref": "#/components/schemas/ContractType"
+     },
+     "description": {
+      "description": "Description of Instrument",
+      "example": "AMZN Aug 20 2021 2300 Put",
+      "type": "string"
+     },
+     "exchange": {
+      "description": "Exchange Code",
+      "example": "q",
+      "type": "string"
+     },
+     "exchangeName": {
+      "description": "Exchange Name",
+      "type": "string"
+     },
+     "expirationDate": {
+      "description": "date of expiration in long",
+      "format": "int64",
+      "type": "integer"
+     },
+     "expirationStyle": {
+      "description": "Style of expiration",
+      "type": "string"
+     },
+     "multiplier": {
+      "description": "Option multiplier",
+      "example": 100,
+      "format": "double",
+      "type": "number"
+     },
+     "strikePrice": {
+      "description": "Strike Price",
+      "example": 2300,
+      "format": "double",
+      "type": "number"
+     },
+     "underlying": {
+      "description": "A company, index or fund name",
+      "example": "AMZN Aug 20 2021 2300 Put",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "ReferenceIndex": {
+    "description": "Reference data of Index security",
+    "properties": {
+     "description": {
+      "description": "Description of Instrument",
+      "example": "DOW JONES 30 INDUSTRIALS",
+      "type": "string"
+     },
+     "exchange": {
+      "description": "Exchange Code",
+      "example": "q",
+      "type": "string"
+     },
+     "exchangeName": {
+      "description": "Exchange Name",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "ReferenceMutualFund": {
+    "description": "Reference data of MutualFund security",
+    "properties": {
+     "cusip": {
+      "description": "CUSIP of Instrument",
+      "example": "A23456789",
+      "type": "string"
+     },
+     "description": {
+      "description": "Description of Instrument",
+      "example": "Apple Inc. - Common Stock",
+      "type": "string"
+     },
+     "exchange": {
+      "default": "m",
+      "description": "Exchange Code",
+      "type": "string"
+     },
+     "exchangeName": {
+      "default": "MUTUAL_FUND",
+      "description": "Exchange Name",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "ReferenceOption": {
+    "description": "Reference data of Option security",
+    "properties": {
+     "contractType": {
+      "$ref": "#/components/schemas/ContractType"
+     },
+     "cusip": {
+      "description": "CUSIP of Instrument",
+      "example": "0AMZN.TK12300000",
+      "type": "string"
+     },
+     "daysToExpiration": {
+      "description": "Days to Expiration",
+      "example": 94,
+      "format": "int32",
+      "type": "integer"
+     },
+     "deliverables": {
+      "description": "Unit of trade",
+      "example": "$6024.37 cash in lieu of shares, 212 shares of AZN",
+      "type": "string"
+     },
+     "description": {
+      "description": "Description of Instrument",
+      "example": "AMZN Aug 20 2021 2300 Put",
+      "type": "string"
+     },
+     "exchange": {
+      "default": "o",
+      "description": "Exchange Code",
+      "type": "string"
+     },
+     "exchangeName": {
+      "description": "Exchange Name",
+      "type": "string"
+     },
+     "exerciseType": {
+      "$ref": "#/components/schemas/ExerciseType"
+     },
+     "expirationDay": {
+      "description": "Expiration Day",
+      "example": 20,
+      "format": "int32",
+      "maximum": 31,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "expirationMonth": {
+      "description": "Expiration Month",
+      "example": 8,
+      "format": "int32",
+      "maximum": 12,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "expirationType": {
+      "$ref": "#/components/schemas/ExpirationType"
+     },
+     "expirationYear": {
+      "description": "Expiration Year",
+      "example": 2021,
+      "format": "int32",
+      "type": "integer"
+     },
+     "isPennyPilot": {
+      "description": "Is this contract part of the Penny Pilot program",
+      "example": true,
+      "type": "boolean"
+     },
+     "lastTradingDay": {
+      "description": "milliseconds since epoch",
+      "example": 1629504000000,
+      "format": "int64",
+      "type": "integer"
+     },
+     "multiplier": {
+      "description": "Option multiplier",
+      "example": 100,
+      "format": "double",
+      "type": "number"
+     },
+     "settlementType": {
+      "$ref": "#/components/schemas/SettlementType"
+     },
+     "strikePrice": {
+      "description": "Strike Price",
+      "example": 2300,
+      "format": "double",
+      "type": "number"
+     },
+     "underlying": {
+      "description": "A company, index or fund name",
+      "example": "AMZN Aug 20 2021 2300 Put",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "RegularMarket": {
+    "description": "Market info of security",
+    "properties": {
+     "regularMarketLastPrice": {
+      "description": "Regular market last price",
+      "example": 124.85,
+      "format": "double",
+      "type": "number"
+     },
+     "regularMarketLastSize": {
+      "description": "Regular market last size",
+      "example": 51771,
+      "format": "int32",
+      "type": "integer"
+     },
+     "regularMarketNetChange": {
+      "description": "Regular market net change",
+      "example": -1.42,
+      "format": "double",
+      "type": "number"
+     },
+     "regularMarketPercentChange": {
+      "description": "Regular market percent change",
+      "example": -1.1246,
+      "format": "double",
+      "type": "number"
+     },
+     "regularMarketTradeTime": {
+      "description": "Regular market trade time in milliseconds since Epoch",
+      "example": 1621368000400,
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "Screener": {
+    "description": "Security info of most moved with in an index",
+    "properties": {
+     "change": {
+      "description": "percent or value changed, by default its percent changed",
+      "format": "double",
+      "type": "number"
+     },
+     "description": {
+      "description": "Name of security",
+      "type": "string"
+     },
+     "direction": {
+      "enum": [
+       "up",
+       "down"
+      ],
+      "type": "string"
+     },
+     "last": {
+      "description": "what was last quoted price",
+      "format": "double",
+      "type": "number"
+     },
+     "symbol": {
+      "description": "schwab security symbol",
+      "type": "string"
+     },
+     "totalVolume": {
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "SettlementType": {
+    "description": "option contract settlement type AM or PM",
+    "enum": [
+     "A",
+     "P"
+    ],
+    "type": "string"
+   },
+   "Underlying": {
+    "properties": {
+     "ask": {
+      "format": "double",
+      "type": "number"
+     },
+     "askSize": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "bid": {
+      "format": "double",
+      "type": "number"
+     },
+     "bidSize": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "change": {
+      "format": "double",
+      "type": "number"
+     },
+     "close": {
+      "format": "double",
+      "type": "number"
+     },
+     "delayed": {
+      "type": "boolean"
+     },
+     "description": {
+      "type": "string"
+     },
+     "exchangeName": {
+      "enum": [
+       "IND",
+       "ASE",
+       "NYS",
+       "NAS",
+       "NAP",
+       "PAC",
+       "OPR",
+       "BATS"
+      ],
+      "type": "string"
+     },
+     "fiftyTwoWeekHigh": {
+      "format": "double",
+      "type": "number"
+     },
+     "fiftyTwoWeekLow": {
+      "format": "double",
+      "type": "number"
+     },
+     "highPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "last": {
+      "format": "double",
+      "type": "number"
+     },
+     "lowPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "mark": {
+      "format": "double",
+      "type": "number"
+     },
+     "markChange": {
+      "format": "double",
+      "type": "number"
+     },
+     "markPercentChange": {
+      "format": "double",
+      "type": "number"
+     },
+     "openPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "percentChange": {
+      "format": "double",
+      "type": "number"
+     },
+     "quoteTime": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "symbol": {
+      "type": "string"
+     },
+     "totalVolume": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "tradeTime": {
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "trader": {
+   "APIRuleAction": {
+    "enum": [
+     "ACCEPT",
+     "ALERT",
+     "REJECT",
+     "REVIEW",
+     "UNKNOWN"
+    ],
+    "type": "string"
+   },
+   "Account": {
+    "properties": {
+     "securitiesAccount": {
+      "$ref": "#/components/schemas/SecuritiesAccount"
+     }
+    },
+    "type": "object"
+   },
+   "AccountAPIOptionDeliverable": {
+    "properties": {
+     "apiCurrencyType": {
+      "enum": [
+       "USD",
+       "CAD",
+       "EUR",
+       "JPY"
+      ],
+      "type": "string"
+     },
+     "assetType": {
+      "$ref": "#/components/schemas/assetType"
+     },
+     "deliverableUnits": {
+      "format": "double",
+      "type": "number"
+     },
+     "symbol": {
+      "format": "int64",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "AccountCashEquivalent": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/AccountsBaseInstrument"
+     }
+    ],
+    "properties": {
+     "type": {
+      "enum": [
+       "SWEEP_VEHICLE",
+       "SAVINGS",
+       "MONEY_MARKET_FUND",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "AccountEquity": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/AccountsBaseInstrument"
+     }
+    ]
+   },
+   "AccountFixedIncome": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/AccountsBaseInstrument"
+     }
+    ],
+    "properties": {
+     "factor": {
+      "format": "double",
+      "type": "number"
+     },
+     "maturityDate": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "variableRate": {
+      "format": "double",
+      "type": "number"
+     }
+    }
+   },
+   "AccountMutualFund": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/AccountsBaseInstrument"
+     }
+    ]
+   },
+   "AccountNumberHash": {
+    "properties": {
+     "accountNumber": {
+      "type": "string"
+     },
+     "hashValue": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "AccountOption": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/AccountsBaseInstrument"
+     }
+    ],
+    "properties": {
+     "optionDeliverables": {
+      "items": {
+       "$ref": "#/components/schemas/AccountAPIOptionDeliverable"
+      },
+      "type": "array",
+      "xml": {
+       "name": "optionDeliverables",
+       "wrapped": true
+      }
+     },
+     "optionMultiplier": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "putCall": {
+      "enum": [
+       "PUT",
+       "CALL",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "VANILLA",
+       "BINARY",
+       "BARRIER",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     },
+     "underlyingSymbol": {
+      "type": "string"
+     }
+    }
+   },
+   "AccountsBaseInstrument": {
+    "properties": {
+     "assetType": {
+      "enum": [
+       "EQUITY",
+       "OPTION",
+       "INDEX",
+       "MUTUAL_FUND",
+       "CASH_EQUIVALENT",
+       "FIXED_INCOME",
+       "CURRENCY",
+       "COLLECTIVE_INVESTMENT"
+      ],
+      "type": "string"
+     },
+     "cusip": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "instrumentId": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "netChange": {
+      "format": "double",
+      "type": "number"
+     },
+     "symbol": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "assetType"
+    ],
+    "type": "object"
+   },
+   "AccountsInstrument": {
+    "discriminator": {
+     "mapping": {
+      "CASH_EQUIVALENT": "#/components/schemas/AccountCashEquivalent",
+      "EQUITY": "#/components/schemas/AccountEquity",
+      "FIXED_INCOME": "#/components/schemas/AccountFixedIncome",
+      "MUTUAL_FUND": "#/components/schemas/AccountMutualFund",
+      "OPTION": "#/components/schemas/AccountOption"
+     },
+     "propertyName": "assetType"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/AccountCashEquivalent"
+     },
+     {
+      "$ref": "#/components/schemas/AccountEquity"
+     },
+     {
+      "$ref": "#/components/schemas/AccountFixedIncome"
+     },
+     {
+      "$ref": "#/components/schemas/AccountMutualFund"
+     },
+     {
+      "$ref": "#/components/schemas/AccountOption"
+     }
+    ]
+   },
+   "CashAccount": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/SecuritiesAccountBase"
+     }
+    ],
+    "properties": {
+     "currentBalances": {
+      "$ref": "#/components/schemas/CashBalance"
+     },
+     "initialBalances": {
+      "$ref": "#/components/schemas/CashInitialBalance"
+     },
+     "projectedBalances": {
+      "$ref": "#/components/schemas/CashBalance"
+     }
+    }
+   },
+   "CashBalance": {
+    "properties": {
+     "cashAvailableForTrading": {
+      "format": "double",
+      "type": "number"
+     },
+     "cashAvailableForWithdrawal": {
+      "format": "double",
+      "type": "number"
+     },
+     "cashCall": {
+      "format": "double",
+      "type": "number"
+     },
+     "cashDebitCallValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "longNonMarginableMarketValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "totalCash": {
+      "format": "double",
+      "type": "number"
+     },
+     "unsettledCash": {
+      "format": "double",
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "CashInitialBalance": {
+    "properties": {
+     "accountValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "accruedInterest": {
+      "format": "double",
+      "type": "number"
+     },
+     "bondValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "cashAvailableForTrading": {
+      "format": "double",
+      "type": "number"
+     },
+     "cashAvailableForWithdrawal": {
+      "format": "double",
+      "type": "number"
+     },
+     "cashBalance": {
+      "format": "double",
+      "type": "number"
+     },
+     "cashDebitCallValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "cashReceipts": {
+      "format": "double",
+      "type": "number"
+     },
+     "isInCall": {
+      "format": "double",
+      "type": "number"
+     },
+     "liquidationValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "longOptionMarketValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "longStockValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "moneyMarketFund": {
+      "format": "double",
+      "type": "number"
+     },
+     "mutualFundValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "pendingDeposits": {
+      "format": "double",
+      "type": "number"
+     },
+     "shortOptionMarketValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "shortStockValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "unsettledCash": {
+      "format": "double",
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "CollectiveInvestment": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/TransactionBaseInstrument"
+     }
+    ],
+    "properties": {
+     "type": {
+      "enum": [
+       "UNIT_INVESTMENT_TRUST",
+       "EXCHANGE_TRADED_FUND",
+       "CLOSED_END_FUND",
+       "INDEX",
+       "UNITS"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "Commission": {
+    "properties": {
+     "commissionLegs": {
+      "items": {
+       "$ref": "#/components/schemas/CommissionLeg"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "CommissionAndFee": {
+    "properties": {
+     "commission": {
+      "$ref": "#/components/schemas/Commission"
+     },
+     "fee": {
+      "$ref": "#/components/schemas/Fees"
+     },
+     "trueCommission": {
+      "$ref": "#/components/schemas/Commission"
+     }
+    },
+    "type": "object"
+   },
+   "CommissionLeg": {
+    "properties": {
+     "commissionValues": {
+      "items": {
+       "$ref": "#/components/schemas/CommissionValue"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "CommissionValue": {
+    "properties": {
+     "type": {
+      "$ref": "#/components/schemas/FeeType"
+     },
+     "value": {
+      "format": "double",
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "Currency": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/TransactionBaseInstrument"
+     }
+    ]
+   },
+   "DateParam": {
+    "properties": {
+     "date": {
+      "description": "Valid ISO-8601 format is :<br> <code>yyyy-MM-dd'T'HH:mm:ss.SSSZ</code>",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "ExecutionLeg": {
+    "properties": {
+     "instrumentId": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "legId": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "mismarkedQuantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "price": {
+      "format": "double",
+      "type": "number"
+     },
+     "quantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "time": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "FeeLeg": {
+    "properties": {
+     "feeValues": {
+      "items": {
+       "$ref": "#/components/schemas/FeeValue"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "FeeType": {
+    "enum": [
+     "COMMISSION",
+     "SEC_FEE",
+     "STR_FEE",
+     "R_FEE",
+     "CDSC_FEE",
+     "OPT_REG_FEE",
+     "ADDITIONAL_FEE",
+     "MISCELLANEOUS_FEE",
+     "FTT",
+     "FUTURES_CLEARING_FEE",
+     "FUTURES_DESK_OFFICE_FEE",
+     "FUTURES_EXCHANGE_FEE",
+     "FUTURES_GLOBEX_FEE",
+     "FUTURES_NFA_FEE",
+     "FUTURES_PIT_BROKERAGE_FEE",
+     "FUTURES_TRANSACTION_FEE",
+     "LOW_PROCEEDS_COMMISSION",
+     "BASE_CHARGE",
+     "GENERAL_CHARGE",
+     "GST_FEE",
+     "TAF_FEE",
+     "INDEX_OPTION_FEE",
+     "TEFRA_TAX",
+     "STATE_TAX",
+     "UNKNOWN"
+    ],
+    "type": "string"
+   },
+   "FeeValue": {
+    "properties": {
+     "type": {
+      "$ref": "#/components/schemas/FeeType"
+     },
+     "value": {
+      "format": "double",
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "Fees": {
+    "properties": {
+     "feeLegs": {
+      "items": {
+       "$ref": "#/components/schemas/FeeLeg"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "Forex": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/TransactionBaseInstrument"
+     }
+    ],
+    "properties": {
+     "baseCurrency": {
+      "$ref": "#/components/schemas/Currency"
+     },
+     "counterCurrency": {
+      "$ref": "#/components/schemas/Currency"
+     },
+     "type": {
+      "enum": [
+       "STANDARD",
+       "NBBO",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "Future": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/TransactionInstrument"
+     }
+    ],
+    "properties": {
+     "activeContract": {
+      "default": false,
+      "type": "boolean"
+     },
+     "expirationDate": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "firstNoticeDate": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "lastTradingDate": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "multiplier": {
+      "format": "double",
+      "type": "number"
+     },
+     "type": {
+      "enum": [
+       "STANDARD",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "Index": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/TransactionInstrument"
+     }
+    ],
+    "properties": {
+     "activeContract": {
+      "default": false,
+      "type": "boolean"
+     },
+     "type": {
+      "enum": [
+       "BROAD_BASED",
+       "NARROW_BASED",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "MarginAccount": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/SecuritiesAccountBase"
+     }
+    ],
+    "properties": {
+     "currentBalances": {
+      "$ref": "#/components/schemas/MarginBalance"
+     },
+     "initialBalances": {
+      "$ref": "#/components/schemas/MarginInitialBalance"
+     },
+     "projectedBalances": {
+      "$ref": "#/components/schemas/MarginBalance"
+     }
+    }
+   },
+   "MarginBalance": {
+    "properties": {
+     "availableFunds": {
+      "format": "double",
+      "type": "number"
+     },
+     "availableFundsNonMarginableTrade": {
+      "format": "double",
+      "type": "number"
+     },
+     "buyingPower": {
+      "format": "double",
+      "type": "number"
+     },
+     "buyingPowerNonMarginableTrade": {
+      "format": "double",
+      "type": "number"
+     },
+     "dayTradingBuyingPower": {
+      "format": "double",
+      "type": "number"
+     },
+     "dayTradingBuyingPowerCall": {
+      "format": "double",
+      "type": "number"
+     },
+     "equity": {
+      "format": "double",
+      "type": "number"
+     },
+     "equityPercentage": {
+      "format": "double",
+      "type": "number"
+     },
+     "isInCall": {
+      "format": "double",
+      "type": "number"
+     },
+     "longMarginValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "maintenanceCall": {
+      "format": "double",
+      "type": "number"
+     },
+     "maintenanceRequirement": {
+      "format": "double",
+      "type": "number"
+     },
+     "marginBalance": {
+      "format": "double",
+      "type": "number"
+     },
+     "optionBuyingPower": {
+      "format": "double",
+      "type": "number"
+     },
+     "regTCall": {
+      "format": "double",
+      "type": "number"
+     },
+     "shortBalance": {
+      "format": "double",
+      "type": "number"
+     },
+     "shortMarginValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "sma": {
+      "format": "double",
+      "type": "number"
+     },
+     "stockBuyingPower": {
+      "format": "double",
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "MarginInitialBalance": {
+    "properties": {
+     "accountValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "accruedInterest": {
+      "format": "double",
+      "type": "number"
+     },
+     "availableFundsNonMarginableTrade": {
+      "format": "double",
+      "type": "number"
+     },
+     "bondValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "buyingPower": {
+      "format": "double",
+      "type": "number"
+     },
+     "cashAvailableForTrading": {
+      "format": "double",
+      "type": "number"
+     },
+     "cashBalance": {
+      "format": "double",
+      "type": "number"
+     },
+     "cashReceipts": {
+      "format": "double",
+      "type": "number"
+     },
+     "dayTradingBuyingPower": {
+      "format": "double",
+      "type": "number"
+     },
+     "dayTradingBuyingPowerCall": {
+      "format": "double",
+      "type": "number"
+     },
+     "dayTradingEquityCall": {
+      "format": "double",
+      "type": "number"
+     },
+     "equity": {
+      "format": "double",
+      "type": "number"
+     },
+     "equityPercentage": {
+      "format": "double",
+      "type": "number"
+     },
+     "isInCall": {
+      "format": "double",
+      "type": "number"
+     },
+     "liquidationValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "longMarginValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "longOptionMarketValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "longStockValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "maintenanceCall": {
+      "format": "double",
+      "type": "number"
+     },
+     "maintenanceRequirement": {
+      "format": "double",
+      "type": "number"
+     },
+     "margin": {
+      "format": "double",
+      "type": "number"
+     },
+     "marginBalance": {
+      "format": "double",
+      "type": "number"
+     },
+     "marginEquity": {
+      "format": "double",
+      "type": "number"
+     },
+     "moneyMarketFund": {
+      "format": "double",
+      "type": "number"
+     },
+     "mutualFundValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "pendingDeposits": {
+      "format": "double",
+      "type": "number"
+     },
+     "regTCall": {
+      "format": "double",
+      "type": "number"
+     },
+     "shortBalance": {
+      "format": "double",
+      "type": "number"
+     },
+     "shortMarginValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "shortOptionMarketValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "shortStockValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "totalCash": {
+      "format": "double",
+      "type": "number"
+     },
+     "unsettledCash": {
+      "format": "double",
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "Offer": {
+    "properties": {
+     "level2Permissions": {
+      "default": false,
+      "type": "boolean"
+     },
+     "mktDataPermission": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "Order": {
+    "properties": {
+     "accountNumber": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "activationPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "cancelTime": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "cancelable": {
+      "default": false,
+      "type": "boolean"
+     },
+     "childOrderStrategies": {
+      "items": {
+       "$ref": "#/components/schemas/Order"
+      },
+      "type": "array",
+      "xml": {
+       "name": "childOrder",
+       "wrapped": true
+      }
+     },
+     "closeTime": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "complexOrderStrategyType": {
+      "$ref": "#/components/schemas/complexOrderStrategyType"
+     },
+     "destinationLinkName": {
+      "type": "string"
+     },
+     "duration": {
+      "$ref": "#/components/schemas/duration"
+     },
+     "editable": {
+      "default": false,
+      "type": "boolean"
+     },
+     "enteredTime": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "filledQuantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "orderActivityCollection": {
+      "items": {
+       "$ref": "#/components/schemas/OrderActivity"
+      },
+      "type": "array",
+      "xml": {
+       "name": "orderActivity",
+       "wrapped": true
+      }
+     },
+     "orderId": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "orderLegCollection": {
+      "items": {
+       "$ref": "#/components/schemas/OrderLegCollection"
+      },
+      "type": "array",
+      "xml": {
+       "name": "orderLegCollection",
+       "wrapped": true
+      }
+     },
+     "orderStrategyType": {
+      "$ref": "#/components/schemas/orderStrategyType"
+     },
+     "orderType": {
+      "$ref": "#/components/schemas/orderType"
+     },
+     "price": {
+      "format": "double",
+      "type": "number"
+     },
+     "priceLinkBasis": {
+      "$ref": "#/components/schemas/priceLinkBasis"
+     },
+     "priceLinkType": {
+      "$ref": "#/components/schemas/priceLinkType"
+     },
+     "quantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "releaseTime": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "remainingQuantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "replacingOrderCollection": {
+      "items": {
+       "$ref": "#/components/schemas/Order"
+      },
+      "type": "array",
+      "xml": {
+       "name": "replacingOrder",
+       "wrapped": true
+      }
+     },
+     "requestedDestination": {
+      "$ref": "#/components/schemas/requestedDestination"
+     },
+     "session": {
+      "$ref": "#/components/schemas/session"
+     },
+     "specialInstruction": {
+      "$ref": "#/components/schemas/specialInstruction"
+     },
+     "status": {
+      "$ref": "#/components/schemas/status"
+     },
+     "statusDescription": {
+      "type": "string"
+     },
+     "stopPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "stopPriceLinkBasis": {
+      "$ref": "#/components/schemas/stopPriceLinkBasis"
+     },
+     "stopPriceLinkType": {
+      "$ref": "#/components/schemas/stopPriceLinkType"
+     },
+     "stopPriceOffset": {
+      "format": "double",
+      "type": "number"
+     },
+     "stopType": {
+      "$ref": "#/components/schemas/stopType"
+     },
+     "tag": {
+      "type": "string"
+     },
+     "taxLotMethod": {
+      "$ref": "#/components/schemas/taxLotMethod"
+     }
+    },
+    "type": "object"
+   },
+   "OrderActivity": {
+    "discriminator": {
+     "propertyName": "activityType"
+    },
+    "properties": {
+     "activityType": {
+      "enum": [
+       "EXECUTION",
+       "ORDER_ACTION"
+      ],
+      "type": "string"
+     },
+     "executionLegs": {
+      "items": {
+       "$ref": "#/components/schemas/ExecutionLeg"
+      },
+      "type": "array",
+      "xml": {
+       "name": "executionLegs",
+       "wrapped": true
+      }
+     },
+     "executionType": {
+      "enum": [
+       "FILL"
+      ],
+      "type": "string"
+     },
+     "orderRemainingQuantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "quantity": {
+      "format": "double",
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "OrderBalance": {
+    "properties": {
+     "orderValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "projectedAvailableFund": {
+      "format": "double",
+      "type": "number"
+     },
+     "projectedBuyingPower": {
+      "format": "double",
+      "type": "number"
+     },
+     "projectedCommission": {
+      "format": "double",
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "OrderLeg": {
+    "properties": {
+     "askPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "assetType": {
+      "$ref": "#/components/schemas/assetType"
+     },
+     "bidPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "finalSymbol": {
+      "type": "string"
+     },
+     "instruction": {
+      "$ref": "#/components/schemas/instruction"
+     },
+     "lastPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "legId": {
+      "format": "long",
+      "type": "number"
+     },
+     "markPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "projectedCommission": {
+      "format": "double",
+      "type": "number"
+     },
+     "quantity": {
+      "format": "double",
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "OrderLegCollection": {
+    "properties": {
+     "divCapGains": {
+      "enum": [
+       "REINVEST",
+       "PAYOUT"
+      ],
+      "type": "string"
+     },
+     "instruction": {
+      "$ref": "#/components/schemas/instruction"
+     },
+     "instrument": {
+      "$ref": "#/components/schemas/AccountsInstrument"
+     },
+     "legId": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "orderLegType": {
+      "enum": [
+       "EQUITY",
+       "OPTION",
+       "INDEX",
+       "MUTUAL_FUND",
+       "CASH_EQUIVALENT",
+       "FIXED_INCOME",
+       "CURRENCY",
+       "COLLECTIVE_INVESTMENT"
+      ],
+      "type": "string"
+     },
+     "positionEffect": {
+      "enum": [
+       "OPENING",
+       "CLOSING",
+       "AUTOMATIC"
+      ],
+      "type": "string"
+     },
+     "quantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "quantityType": {
+      "enum": [
+       "ALL_SHARES",
+       "DOLLARS",
+       "SHARES"
+      ],
+      "type": "string"
+     },
+     "toSymbol": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "OrderRequest": {
+    "properties": {
+     "accountNumber": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "activationPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "cancelTime": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "cancelable": {
+      "default": false,
+      "type": "boolean"
+     },
+     "childOrderStrategies": {
+      "items": {
+       "$ref": "#/components/schemas/OrderRequest"
+      },
+      "type": "array",
+      "xml": {
+       "name": "childOrder",
+       "wrapped": true
+      }
+     },
+     "closeTime": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "complexOrderStrategyType": {
+      "$ref": "#/components/schemas/complexOrderStrategyType"
+     },
+     "destinationLinkName": {
+      "type": "string"
+     },
+     "duration": {
+      "$ref": "#/components/schemas/duration"
+     },
+     "editable": {
+      "default": false,
+      "type": "boolean"
+     },
+     "enteredTime": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "filledQuantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "orderActivityCollection": {
+      "items": {
+       "$ref": "#/components/schemas/OrderActivity"
+      },
+      "type": "array",
+      "xml": {
+       "name": "orderActivity",
+       "wrapped": true
+      }
+     },
+     "orderId": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "orderLegCollection": {
+      "items": {
+       "$ref": "#/components/schemas/OrderLegCollection"
+      },
+      "type": "array",
+      "xml": {
+       "name": "orderLegCollection",
+       "wrapped": true
+      }
+     },
+     "orderStrategyType": {
+      "$ref": "#/components/schemas/orderStrategyType"
+     },
+     "orderType": {
+      "$ref": "#/components/schemas/orderTypeRequest"
+     },
+     "price": {
+      "format": "double",
+      "type": "number"
+     },
+     "priceLinkBasis": {
+      "$ref": "#/components/schemas/priceLinkBasis"
+     },
+     "priceLinkType": {
+      "$ref": "#/components/schemas/priceLinkType"
+     },
+     "quantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "releaseTime": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "remainingQuantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "replacingOrderCollection": {
+      "items": {
+       "$ref": "#/components/schemas/OrderRequest"
+      },
+      "type": "array",
+      "xml": {
+       "name": "replacingOrder",
+       "wrapped": true
+      }
+     },
+     "session": {
+      "$ref": "#/components/schemas/session"
+     },
+     "specialInstruction": {
+      "$ref": "#/components/schemas/specialInstruction"
+     },
+     "status": {
+      "$ref": "#/components/schemas/status"
+     },
+     "statusDescription": {
+      "type": "string"
+     },
+     "stopPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "stopPriceLinkBasis": {
+      "$ref": "#/components/schemas/stopPriceLinkBasis"
+     },
+     "stopPriceLinkType": {
+      "$ref": "#/components/schemas/stopPriceLinkType"
+     },
+     "stopPriceOffset": {
+      "format": "double",
+      "type": "number"
+     },
+     "stopType": {
+      "$ref": "#/components/schemas/stopType"
+     },
+     "taxLotMethod": {
+      "$ref": "#/components/schemas/taxLotMethod"
+     }
+    },
+    "type": "object"
+   },
+   "OrderStrategy": {
+    "properties": {
+     "accountNumber": {
+      "type": "string"
+     },
+     "advancedOrderType": {
+      "enum": [
+       "NONE",
+       "OTO",
+       "OCO",
+       "OTOCO",
+       "OT2OCO",
+       "OT3OCO",
+       "BLAST_ALL",
+       "OTA",
+       "PAIR"
+      ],
+      "type": "string"
+     },
+     "allOrNone": {
+      "type": "boolean"
+     },
+     "amountIndicator": {
+      "$ref": "#/components/schemas/amountIndicator"
+     },
+     "closeTime": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "discretionary": {
+      "type": "boolean"
+     },
+     "duration": {
+      "$ref": "#/components/schemas/duration"
+     },
+     "enteredTime": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "filledQuantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "orderBalance": {
+      "$ref": "#/components/schemas/OrderBalance"
+     },
+     "orderLegs": {
+      "items": {
+       "$ref": "#/components/schemas/OrderLeg"
+      },
+      "type": "array",
+      "xml": {
+       "name": "orderLeg",
+       "wrapped": true
+      }
+     },
+     "orderStrategyType": {
+      "$ref": "#/components/schemas/orderStrategyType"
+     },
+     "orderType": {
+      "$ref": "#/components/schemas/orderType"
+     },
+     "orderValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "orderVersion": {
+      "type": "number"
+     },
+     "price": {
+      "format": "double",
+      "type": "number"
+     },
+     "quantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "remainingQuantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "sellNonMarginableFirst": {
+      "type": "boolean"
+     },
+     "session": {
+      "$ref": "#/components/schemas/session"
+     },
+     "settlementInstruction": {
+      "$ref": "#/components/schemas/settlementInstruction"
+     },
+     "status": {
+      "$ref": "#/components/schemas/apiOrderStatus"
+     },
+     "strategy": {
+      "$ref": "#/components/schemas/complexOrderStrategyType"
+     }
+    },
+    "type": "object"
+   },
+   "OrderValidationDetail": {
+    "properties": {
+     "activityMessage": {
+      "type": "string"
+     },
+     "message": {
+      "type": "string"
+     },
+     "originalSeverity": {
+      "$ref": "#/components/schemas/APIRuleAction"
+     },
+     "overrideName": {
+      "type": "string"
+     },
+     "overrideSeverity": {
+      "$ref": "#/components/schemas/APIRuleAction"
+     },
+     "validationRuleName": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "OrderValidationResult": {
+    "properties": {
+     "accepts": {
+      "items": {
+       "$ref": "#/components/schemas/OrderValidationDetail"
+      },
+      "type": "array"
+     },
+     "alerts": {
+      "items": {
+       "$ref": "#/components/schemas/OrderValidationDetail"
+      },
+      "type": "array"
+     },
+     "rejects": {
+      "items": {
+       "$ref": "#/components/schemas/OrderValidationDetail"
+      },
+      "type": "array"
+     },
+     "reviews": {
+      "items": {
+       "$ref": "#/components/schemas/OrderValidationDetail"
+      },
+      "type": "array"
+     },
+     "warns": {
+      "items": {
+       "$ref": "#/components/schemas/OrderValidationDetail"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "Position": {
+    "properties": {
+     "agedQuantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "averageLongPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "averagePrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "averageShortPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "currentDayCost": {
+      "format": "double",
+      "type": "number"
+     },
+     "currentDayProfitLoss": {
+      "format": "double",
+      "type": "number"
+     },
+     "currentDayProfitLossPercentage": {
+      "format": "double",
+      "type": "number"
+     },
+     "instrument": {
+      "$ref": "#/components/schemas/AccountsInstrument"
+     },
+     "longOpenProfitLoss": {
+      "format": "double",
+      "type": "number"
+     },
+     "longQuantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "maintenanceRequirement": {
+      "format": "double",
+      "type": "number"
+     },
+     "marketValue": {
+      "format": "double",
+      "type": "number"
+     },
+     "previousSessionLongQuantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "previousSessionShortQuantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "settledLongQuantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "settledShortQuantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "shortOpenProfitLoss": {
+      "format": "double",
+      "type": "number"
+     },
+     "shortQuantity": {
+      "format": "double",
+      "type": "number"
+     },
+     "taxLotAverageLongPrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "taxLotAverageShortPrice": {
+      "format": "double",
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "PreviewOrder": {
+    "properties": {
+     "commissionAndFee": {
+      "$ref": "#/components/schemas/CommissionAndFee"
+     },
+     "orderId": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "orderStrategy": {
+      "$ref": "#/components/schemas/OrderStrategy"
+     },
+     "orderValidationResult": {
+      "$ref": "#/components/schemas/OrderValidationResult"
+     }
+    },
+    "type": "object"
+   },
+   "Product": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/TransactionBaseInstrument"
+     }
+    ],
+    "properties": {
+     "type": {
+      "enum": [
+       "TBD",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "SecuritiesAccount": {
+    "discriminator": {
+     "mapping": {
+      "CASH": "#/components/schemas/CashAccount",
+      "MARGIN": "#/components/schemas/MarginAccount"
+     },
+     "propertyName": "type"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/MarginAccount"
+     },
+     {
+      "$ref": "#/components/schemas/CashAccount"
+     }
+    ]
+   },
+   "SecuritiesAccountBase": {
+    "discriminator": {
+     "propertyName": "type"
+    },
+    "properties": {
+     "accountNumber": {
+      "type": "string"
+     },
+     "isClosingOnlyRestricted": {
+      "default": false,
+      "type": "boolean"
+     },
+     "isDayTrader": {
+      "default": false,
+      "type": "boolean"
+     },
+     "pfcbFlag": {
+      "default": false,
+      "type": "boolean"
+     },
+     "positions": {
+      "items": {
+       "$ref": "#/components/schemas/Position"
+      },
+      "type": "array"
+     },
+     "roundTrips": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "type": {
+      "enum": [
+       "CASH",
+       "MARGIN"
+      ],
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "ServiceError": {
+    "properties": {
+     "errors": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "message": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "StreamerInfo": {
+    "properties": {
+     "schwabClientChannel": {
+      "type": "string"
+     },
+     "schwabClientCorrelId": {
+      "type": "string"
+     },
+     "schwabClientCustomerId": {
+      "type": "string"
+     },
+     "schwabClientFunctionId": {
+      "type": "string"
+     },
+     "streamerSocketUrl": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "Transaction": {
+    "discriminator": {
+     "propertyName": "activityType"
+    },
+    "properties": {
+     "accountNumber": {
+      "type": "string"
+     },
+     "activityId": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "activityType": {
+      "enum": [
+       "ACTIVITY_CORRECTION",
+       "EXECUTION",
+       "ORDER_ACTION",
+       "TRANSFER",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "netAmount": {
+      "format": "double",
+      "type": "number"
+     },
+     "orderId": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "positionId": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "settlementDate": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "VALID",
+       "INVALID",
+       "PENDING",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     },
+     "subAccount": {
+      "enum": [
+       "CASH",
+       "MARGIN",
+       "SHORT",
+       "DIV",
+       "INCOME",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     },
+     "time": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "tradeDate": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "transferItems": {
+      "items": {
+       "$ref": "#/components/schemas/TransferItem"
+      },
+      "type": "array",
+      "xml": {
+       "name": "transferItems",
+       "wrapped": true
+      }
+     },
+     "type": {
+      "$ref": "#/components/schemas/TransactionType"
+     },
+     "user": {
+      "$ref": "#/components/schemas/UserDetails"
+     }
+    },
+    "type": "object"
+   },
+   "TransactionAPIOptionDeliverable": {
+    "properties": {
+     "assetType": {
+      "$ref": "#/components/schemas/assetType"
+     },
+     "deliverable": {
+      "$ref": "#/components/schemas/TransactionInstrument"
+     },
+     "deliverableNumber": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "deliverableUnits": {
+      "format": "double",
+      "type": "number"
+     },
+     "rootSymbol": {
+      "type": "string"
+     },
+     "strikePercent": {
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "TransactionBaseInstrument": {
+    "properties": {
+     "assetType": {
+      "enum": [
+       "EQUITY",
+       "OPTION",
+       "INDEX",
+       "MUTUAL_FUND",
+       "CASH_EQUIVALENT",
+       "FIXED_INCOME",
+       "CURRENCY",
+       "COLLECTIVE_INVESTMENT"
+      ],
+      "type": "string"
+     },
+     "cusip": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "instrumentId": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "netChange": {
+      "format": "double",
+      "type": "number"
+     },
+     "symbol": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "assetType"
+    ],
+    "type": "object"
+   },
+   "TransactionCashEquivalent": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/TransactionBaseInstrument"
+     }
+    ],
+    "properties": {
+     "type": {
+      "enum": [
+       "SWEEP_VEHICLE",
+       "SAVINGS",
+       "MONEY_MARKET_FUND",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "TransactionEquity": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/TransactionBaseInstrument"
+     }
+    ],
+    "properties": {
+     "type": {
+      "enum": [
+       "COMMON_STOCK",
+       "PREFERRED_STOCK",
+       "DEPOSITORY_RECEIPT",
+       "PREFERRED_DEPOSITORY_RECEIPT",
+       "RESTRICTED_STOCK",
+       "COMPONENT_UNIT",
+       "RIGHT",
+       "WARRANT",
+       "CONVERTIBLE_PREFERRED_STOCK",
+       "CONVERTIBLE_STOCK",
+       "LIMITED_PARTNERSHIP",
+       "WHEN_ISSUED",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "TransactionFixedIncome": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/TransactionBaseInstrument"
+     }
+    ],
+    "properties": {
+     "factor": {
+      "format": "double",
+      "type": "number"
+     },
+     "maturityDate": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "multiplier": {
+      "format": "double",
+      "type": "number"
+     },
+     "type": {
+      "enum": [
+       "BOND_UNIT",
+       "CERTIFICATE_OF_DEPOSIT",
+       "CONVERTIBLE_BOND",
+       "COLLATERALIZED_MORTGAGE_OBLIGATION",
+       "CORPORATE_BOND",
+       "GOVERNMENT_MORTGAGE",
+       "GNMA_BONDS",
+       "MUNICIPAL_ASSESSMENT_DISTRICT",
+       "MUNICIPAL_BOND",
+       "OTHER_GOVERNMENT",
+       "SHORT_TERM_PAPER",
+       "US_TREASURY_BOND",
+       "US_TREASURY_BILL",
+       "US_TREASURY_NOTE",
+       "US_TREASURY_ZERO_COUPON",
+       "AGENCY_BOND",
+       "WHEN_AS_AND_IF_ISSUED_BOND",
+       "ASSET_BACKED_SECURITY",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     },
+     "variableRate": {
+      "format": "double",
+      "type": "number"
+     }
+    }
+   },
+   "TransactionInstrument": {
+    "discriminator": {
+     "mapping": {
+      "CASH_EQUIVALENT": "#/components/schemas/TransactionCashEquivalent",
+      "COLLECTIVE_INVESTMENT": "#/components/schemas/CollectiveInvestment",
+      "CURRENCY": "#/components/schemas/Currency",
+      "EQUITY": "#/components/schemas/TransactionEquity",
+      "FIXED_INCOME": "#/components/schemas/TransactionFixedIncome",
+      "FOREX": "#/components/schemas/Forex",
+      "FUTURE": "#/components/schemas/Future",
+      "INDEX": "#/components/schemas/Index",
+      "MUTUAL_FUND": "#/components/schemas/TransactionMutualFund",
+      "OPTION": "#/components/schemas/TransactionOption",
+      "PRODUCT": "#/components/schemas/Product"
+     },
+     "propertyName": "assetType"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/TransactionCashEquivalent"
+     },
+     {
+      "$ref": "#/components/schemas/CollectiveInvestment"
+     },
+     {
+      "$ref": "#/components/schemas/Currency"
+     },
+     {
+      "$ref": "#/components/schemas/TransactionEquity"
+     },
+     {
+      "$ref": "#/components/schemas/TransactionFixedIncome"
+     },
+     {
+      "$ref": "#/components/schemas/Forex"
+     },
+     {
+      "$ref": "#/components/schemas/Future"
+     },
+     {
+      "$ref": "#/components/schemas/Index"
+     },
+     {
+      "$ref": "#/components/schemas/TransactionMutualFund"
+     },
+     {
+      "$ref": "#/components/schemas/TransactionOption"
+     },
+     {
+      "$ref": "#/components/schemas/Product"
+     }
+    ]
+   },
+   "TransactionMutualFund": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/TransactionBaseInstrument"
+     }
+    ],
+    "properties": {
+     "exchangeCutoffTime": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "fundFamilyName": {
+      "type": "string"
+     },
+     "fundFamilySymbol": {
+      "type": "string"
+     },
+     "fundGroup": {
+      "type": "string"
+     },
+     "purchaseCutoffTime": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "redemptionCutoffTime": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "NOT_APPLICABLE",
+       "OPEN_END_NON_TAXABLE",
+       "OPEN_END_TAXABLE",
+       "NO_LOAD_NON_TAXABLE",
+       "NO_LOAD_TAXABLE",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "TransactionOption": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/TransactionBaseInstrument"
+     }
+    ],
+    "properties": {
+     "deliverable": {
+      "$ref": "#/components/schemas/TransactionInstrument"
+     },
+     "expirationDate": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "optionDeliverables": {
+      "items": {
+       "$ref": "#/components/schemas/TransactionAPIOptionDeliverable"
+      },
+      "type": "array",
+      "xml": {
+       "name": "optionDeliverables",
+       "wrapped": true
+      }
+     },
+     "optionPremiumMultiplier": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "putCall": {
+      "enum": [
+       "PUT",
+       "CALL",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     },
+     "strikePrice": {
+      "format": "double",
+      "type": "number"
+     },
+     "type": {
+      "enum": [
+       "VANILLA",
+       "BINARY",
+       "BARRIER",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     },
+     "underlyingCusip": {
+      "type": "string"
+     },
+     "underlyingSymbol": {
+      "type": "string"
+     }
+    }
+   },
+   "TransactionType": {
+    "enum": [
+     "TRADE",
+     "RECEIVE_AND_DELIVER",
+     "DIVIDEND_OR_INTEREST",
+     "ACH_RECEIPT",
+     "ACH_DISBURSEMENT",
+     "CASH_RECEIPT",
+     "CASH_DISBURSEMENT",
+     "ELECTRONIC_FUND",
+     "WIRE_OUT",
+     "WIRE_IN",
+     "JOURNAL",
+     "MEMORANDUM",
+     "MARGIN_CALL",
+     "MONEY_MARKET",
+     "SMA_ADJUSTMENT"
+    ],
+    "type": "string"
+   },
+   "TransferItem": {
+    "discriminator": {
+     "propertyName": "activityType"
+    },
+    "properties": {
+     "amount": {
+      "format": "double",
+      "type": "number"
+     },
+     "cost": {
+      "format": "double",
+      "type": "number"
+     },
+     "feeType": {
+      "enum": [
+       "COMMISSION",
+       "SEC_FEE",
+       "STR_FEE",
+       "R_FEE",
+       "CDSC_FEE",
+       "OPT_REG_FEE",
+       "ADDITIONAL_FEE",
+       "MISCELLANEOUS_FEE",
+       "FUTURES_EXCHANGE_FEE",
+       "LOW_PROCEEDS_COMMISSION",
+       "BASE_CHARGE",
+       "GENERAL_CHARGE",
+       "GST_FEE",
+       "TAF_FEE",
+       "INDEX_OPTION_FEE",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     },
+     "instrument": {
+      "$ref": "#/components/schemas/TransactionInstrument"
+     },
+     "positionEffect": {
+      "enum": [
+       "OPENING",
+       "CLOSING",
+       "AUTOMATIC",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     },
+     "price": {
+      "format": "double",
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "UserDetails": {
+    "discriminator": {
+     "propertyName": "activityType"
+    },
+    "properties": {
+     "brokerRepCode": {
+      "type": "string"
+     },
+     "cdDomainId": {
+      "type": "string"
+     },
+     "firstName": {
+      "type": "string"
+     },
+     "lastName": {
+      "type": "string"
+     },
+     "login": {
+      "type": "string"
+     },
+     "systemUserName": {
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "ADVISOR_USER",
+       "BROKER_USER",
+       "CLIENT_USER",
+       "SYSTEM_USER",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     },
+     "userId": {
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "UserPreference": {
+    "properties": {
+     "accounts": {
+      "items": {
+       "$ref": "#/components/schemas/UserPreferenceAccount"
+      },
+      "type": "array"
+     },
+     "offers": {
+      "items": {
+       "$ref": "#/components/schemas/Offer"
+      },
+      "type": "array"
+     },
+     "streamerInfo": {
+      "items": {
+       "$ref": "#/components/schemas/StreamerInfo"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "UserPreferenceAccount": {
+    "properties": {
+     "accountColor": {
+      "description": "Green | Blue",
+      "type": "string"
+     },
+     "accountNumber": {
+      "type": "string"
+     },
+     "autoPositionEffect": {
+      "default": false,
+      "type": "boolean"
+     },
+     "displayAcctId": {
+      "type": "string"
+     },
+     "nickName": {
+      "type": "string"
+     },
+     "primaryAccount": {
+      "default": false,
+      "type": "boolean"
+     },
+     "type": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "amountIndicator": {
+    "enum": [
+     "DOLLARS",
+     "SHARES",
+     "ALL_SHARES",
+     "PERCENTAGE",
+     "UNKNOWN"
+    ],
+    "type": "string"
+   },
+   "apiOrderStatus": {
+    "enum": [
+     "AWAITING_PARENT_ORDER",
+     "AWAITING_CONDITION",
+     "AWAITING_STOP_CONDITION",
+     "AWAITING_MANUAL_REVIEW",
+     "ACCEPTED",
+     "AWAITING_UR_OUT",
+     "PENDING_ACTIVATION",
+     "QUEUED",
+     "WORKING",
+     "REJECTED",
+     "PENDING_CANCEL",
+     "CANCELED",
+     "PENDING_REPLACE",
+     "REPLACED",
+     "FILLED",
+     "EXPIRED",
+     "NEW",
+     "AWAITING_RELEASE_TIME",
+     "PENDING_ACKNOWLEDGEMENT",
+     "PENDING_RECALL",
+     "UNKNOWN"
+    ],
+    "type": "string"
+   },
+   "assetType": {
+    "enum": [
+     "EQUITY",
+     "MUTUAL_FUND",
+     "OPTION",
+     "FUTURE",
+     "FOREX",
+     "INDEX",
+     "CASH_EQUIVALENT",
+     "FIXED_INCOME",
+     "PRODUCT",
+     "CURRENCY",
+     "COLLECTIVE_INVESTMENT"
+    ],
+    "type": "string"
+   },
+   "complexOrderStrategyType": {
+    "enum": [
+     "NONE",
+     "COVERED",
+     "VERTICAL",
+     "BACK_RATIO",
+     "CALENDAR",
+     "DIAGONAL",
+     "STRADDLE",
+     "STRANGLE",
+     "COLLAR_SYNTHETIC",
+     "BUTTERFLY",
+     "CONDOR",
+     "IRON_CONDOR",
+     "VERTICAL_ROLL",
+     "COLLAR_WITH_STOCK",
+     "DOUBLE_DIAGONAL",
+     "UNBALANCED_BUTTERFLY",
+     "UNBALANCED_CONDOR",
+     "UNBALANCED_IRON_CONDOR",
+     "UNBALANCED_VERTICAL_ROLL",
+     "MUTUAL_FUND_SWAP",
+     "CUSTOM"
+    ],
+    "type": "string"
+   },
+   "duration": {
+    "enum": [
+     "DAY",
+     "GOOD_TILL_CANCEL",
+     "FILL_OR_KILL",
+     "IMMEDIATE_OR_CANCEL",
+     "END_OF_WEEK",
+     "END_OF_MONTH",
+     "NEXT_END_OF_MONTH",
+     "UNKNOWN"
+    ],
+    "type": "string"
+   },
+   "instruction": {
+    "enum": [
+     "BUY",
+     "SELL",
+     "BUY_TO_COVER",
+     "SELL_SHORT",
+     "BUY_TO_OPEN",
+     "BUY_TO_CLOSE",
+     "SELL_TO_OPEN",
+     "SELL_TO_CLOSE",
+     "EXCHANGE",
+     "SELL_SHORT_EXEMPT"
+    ],
+    "type": "string"
+   },
+   "orderStrategyType": {
+    "enum": [
+     "SINGLE",
+     "CANCEL",
+     "RECALL",
+     "PAIR",
+     "FLATTEN",
+     "TWO_DAY_SWAP",
+     "BLAST_ALL",
+     "OCO",
+     "TRIGGER"
+    ],
+    "type": "string"
+   },
+   "orderType": {
+    "enum": [
+     "MARKET",
+     "LIMIT",
+     "STOP",
+     "STOP_LIMIT",
+     "TRAILING_STOP",
+     "CABINET",
+     "NON_MARKETABLE",
+     "MARKET_ON_CLOSE",
+     "EXERCISE",
+     "TRAILING_STOP_LIMIT",
+     "NET_DEBIT",
+     "NET_CREDIT",
+     "NET_ZERO",
+     "LIMIT_ON_CLOSE",
+     "UNKNOWN"
+    ],
+    "type": "string"
+   },
+   "orderTypeRequest": {
+    "description": "Same as orderType, but does not have UNKNOWN since this type is not allowed as an input",
+    "enum": [
+     "MARKET",
+     "LIMIT",
+     "STOP",
+     "STOP_LIMIT",
+     "TRAILING_STOP",
+     "CABINET",
+     "NON_MARKETABLE",
+     "MARKET_ON_CLOSE",
+     "EXERCISE",
+     "TRAILING_STOP_LIMIT",
+     "NET_DEBIT",
+     "NET_CREDIT",
+     "NET_ZERO",
+     "LIMIT_ON_CLOSE"
+    ],
+    "type": "string"
+   },
+   "priceLinkBasis": {
+    "enum": [
+     "MANUAL",
+     "BASE",
+     "TRIGGER",
+     "LAST",
+     "BID",
+     "ASK",
+     "ASK_BID",
+     "MARK",
+     "AVERAGE"
+    ],
+    "type": "string"
+   },
+   "priceLinkType": {
+    "enum": [
+     "VALUE",
+     "PERCENT",
+     "TICK"
+    ],
+    "type": "string"
+   },
+   "requestedDestination": {
+    "enum": [
+     "INET",
+     "ECN_ARCA",
+     "CBOE",
+     "AMEX",
+     "PHLX",
+     "ISE",
+     "BOX",
+     "NYSE",
+     "NASDAQ",
+     "BATS",
+     "C2",
+     "AUTO"
+    ],
+    "type": "string"
+   },
+   "session": {
+    "enum": [
+     "NORMAL",
+     "AM",
+     "PM",
+     "SEAMLESS"
+    ],
+    "type": "string"
+   },
+   "settlementInstruction": {
+    "enum": [
+     "REGULAR",
+     "CASH",
+     "NEXT_DAY",
+     "UNKNOWN"
+    ],
+    "type": "string"
+   },
+   "specialInstruction": {
+    "enum": [
+     "ALL_OR_NONE",
+     "DO_NOT_REDUCE",
+     "ALL_OR_NONE_DO_NOT_REDUCE"
+    ],
+    "type": "string"
+   },
+   "status": {
+    "enum": [
+     "AWAITING_PARENT_ORDER",
+     "AWAITING_CONDITION",
+     "AWAITING_STOP_CONDITION",
+     "AWAITING_MANUAL_REVIEW",
+     "ACCEPTED",
+     "AWAITING_UR_OUT",
+     "PENDING_ACTIVATION",
+     "QUEUED",
+     "WORKING",
+     "REJECTED",
+     "PENDING_CANCEL",
+     "CANCELED",
+     "PENDING_REPLACE",
+     "REPLACED",
+     "FILLED",
+     "EXPIRED",
+     "NEW",
+     "AWAITING_RELEASE_TIME",
+     "PENDING_ACKNOWLEDGEMENT",
+     "PENDING_RECALL",
+     "UNKNOWN"
+    ],
+    "type": "string"
+   },
+   "stopPriceLinkBasis": {
+    "enum": [
+     "MANUAL",
+     "BASE",
+     "TRIGGER",
+     "LAST",
+     "BID",
+     "ASK",
+     "ASK_BID",
+     "MARK",
+     "AVERAGE"
+    ],
+    "type": "string"
+   },
+   "stopPriceLinkType": {
+    "enum": [
+     "VALUE",
+     "PERCENT",
+     "TICK"
+    ],
+    "type": "string"
+   },
+   "stopPriceOffset": {
+    "format": "double",
+    "type": "number"
+   },
+   "stopType": {
+    "enum": [
+     "STANDARD",
+     "BID",
+     "ASK",
+     "LAST",
+     "MARK"
+    ],
+    "type": "string"
+   },
+   "taxLotMethod": {
+    "enum": [
+     "FIFO",
+     "LIFO",
+     "HIGH_COST",
+     "LOW_COST",
+     "AVERAGE_COST",
+     "SPECIFIC_LOT",
+     "LOSS_HARVESTER"
+    ],
+    "type": "string"
+   }
+  }
+ }
+}
