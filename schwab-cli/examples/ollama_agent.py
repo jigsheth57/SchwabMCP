@@ -4,7 +4,8 @@
     python3 examples/ollama_agent.py "what are my top positions in account 12345678?"
 
 Environment: OLLAMA_MODEL (default llama3.2), OLLAMA_HOST (default http://localhost:11434),
-SCHWAB_BIN (default `schwab`, falls back to `python3 -m schwab_cli`), OLLAMA_NUM_CTX (default 16384).
+SCHWAB_BIN (default `schwab`, falls back to `python3 -m schwab_cli`), OLLAMA_NUM_CTX (default 16384),
+OLLAMA_THINK=0 (turn off thinking for reasoning models such as qwen3; much faster).
 The model needs tool-calling support (see `ollama show <model>`: capabilities must include "tools").
 
 Safety: only commands that `schwab help` marks kind=read (plus `auth status`, `help`, `spec`) are allowed.
@@ -127,6 +128,8 @@ def text_tool_calls(content):
 def chat(messages, tools):
     body = {"model": MODEL, "messages": messages, "tools": tools, "stream": False,
             "options": {"num_ctx": NUM_CTX, "temperature": 0}}
+    if os.environ.get("OLLAMA_THINK") in ("0", "false"):
+        body["think"] = False  # reasoning models (qwen3, ...) are much faster without their thinking phase
     req = urllib.request.Request(HOST + "/api/chat", json.dumps(body).encode(),
                                  {"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=600) as r:
