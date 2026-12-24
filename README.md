@@ -25,12 +25,17 @@ Tooling that lets AI agents (and humans) work with the Charles Schwab **Trader A
 | Project | What it does with schwab-cli |
 |---|---|
 | [RiskReversalMonitor](https://github.com/jigsheth57/RiskReversalMonitor) | Continuously scans option chains for bullish risk-reversal opportunities (buy an OTM call, sell an OTM put, roughly net even, with put-skew overcharge ranking). It shells out to `schwab option-chain get` for chains, `schwab market-hours list` to pause outside the session, and `schwab auth status` to warn before the refresh token expires. It only reads data and never places orders. |
+| QQQCallAlert (sibling folder `../QQQCallAlert`) | Continuous 0DTE QQQ call alert monitor. A daemon polls `schwab price-history get` (1-minute candles) every minute in market hours, and on a two-window momentum trigger pulls the same-day chain with `schwab option-chain get` to screen far-OTM calls (strike, computed delta, premium). It gates on `schwab market-hours list` (early closes and holidays) and warns from `schwab auth status` before the refresh token expires. Alerts go to a log file, a `top`-style viewer and SQLite (bars, alerts, trades, weekly/monthly gain reports). It only reads data and never places orders. |
 
 Notes from using the CLI this way:
 
 - Parse the `result` of each JSON envelope; chain contracts use `bid` / `ask` / `mark` and per-contract `volatility` (a percent). `underlying` came back null in these calls, but `underlyingPrice` and `dividendYield` (a percent) are at the top level of the chain.
 - `schwab market-hours get --market option` is rejected by Schwab (HTTP 400); use `schwab market-hours list --markets option` instead (the `EQO` product is equity options).
 - Share-class symbols use a slash (`BRK/B`); `BRK.B` and `BRK-B` return `API_BAD_REQUEST`.
+- `schwab price-history get --period-type day --frequency-type minute --frequency 1 --start-date <ms> --end-date <ms>` returns
+  1-minute candles (epoch-millisecond `datetime`); the last candle can still be forming, so drop the current minute.
+  `schwab option-chain get --contract-type CALL --from-date D --to-date D` (same date twice) gives one expiration;
+  contract `volatility` is a percent and `-999` means unknown (QQQCallAlert computes its own delta from it).
 - The refresh token lasts about 7 days and cannot be renewed without logging in again, so long-running consumers should watch `refresh_token_expires_in_s` from `schwab auth status`.
 
 ## Quick start
