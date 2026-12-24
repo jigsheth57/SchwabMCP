@@ -19,6 +19,19 @@ Tooling that lets AI agents (and humans) work with the Charles Schwab **Trader A
 - Read-only by default. Order placement, replacement, and cancellation are plan-first and need layered explicit confirmation (flag, plan fingerprint, and `SCHWAB_ALLOW_LIVE_ORDERS=true`).
 - OAuth2 login with automatic access-token refresh.
 
+## Projects built on schwab-cli
+
+| Project | What it does with schwab-cli |
+|---|---|
+| [RiskReversalMonitor](https://github.com/jigsheth57/RiskReversalMonitor) | Continuously scans option chains for bullish risk-reversal opportunities (buy an OTM call, sell an OTM put, roughly net even, with put-skew overcharge ranking). It shells out to `schwab option-chain get` for chains, `schwab market-hours list` to pause outside the session, and `schwab auth status` to warn before the refresh token expires. It only reads data and never places orders. |
+
+Notes from using the CLI this way:
+
+- Parse the `result` of each JSON envelope; chain contracts use `bid` / `ask` / `mark` and per-contract `volatility` (a percent). `underlying` came back null in these calls, but `underlyingPrice` and `dividendYield` (a percent) are at the top level of the chain.
+- `schwab market-hours get --market option` is rejected by Schwab (HTTP 400); use `schwab market-hours list --markets option` instead (the `EQO` product is equity options).
+- Share-class symbols use a slash (`BRK/B`); `BRK.B` and `BRK-B` return `API_BAD_REQUEST`.
+- The refresh token lasts about 7 days and cannot be renewed without logging in again, so long-running consumers should watch `refresh_token_expires_in_s` from `schwab auth status`.
+
 ## Quick start
 
 ```bash
