@@ -3,7 +3,7 @@
 
     python3 examples/ollama_agent.py "what are my top positions in account 12345678?"
 
-Environment: OLLAMA_MODEL (default llama3.2), OLLAMA_HOST (default http://localhost:11434),
+Environment: OLLAMA_MODEL (default qwen3:14b), OLLAMA_HOST (default http://localhost:11434),
 SCHWAB_BIN (default `schwab`, falls back to `python3 -m schwab_cli`), OLLAMA_NUM_CTX (default 16384),
 OLLAMA_THINK=0 (turn off thinking for reasoning models such as qwen3; much faster).
 The model needs tool-calling support (see `ollama show <model>`: capabilities must include "tools").
@@ -19,7 +19,7 @@ import subprocess
 import sys
 import urllib.request
 
-MODEL = os.environ.get("OLLAMA_MODEL", "llama3.2")
+MODEL = os.environ.get("OLLAMA_MODEL", "qwen3:14b")
 
 
 def normalize_host(h):

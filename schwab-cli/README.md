@@ -148,19 +148,19 @@ Claude Code: `claude mcp add schwab -e SCHWAB_APP_KEY=... -e SCHWAB_APP_SECRET=.
 
 `examples/ollama_agent.py` is a small read-only agent: a local Ollama model calls the CLI through tool calling.
 
-**Recommended model: `qwen3:14b`** (about 9 GB; we ran it on a 32 GB machine). It builds the right commands, reads account
+**Default model: `qwen3:14b`** (about 9 GB; we ran it on a 32 GB machine). It builds the right commands, reads account
 positions correctly, and refuses order requests.
 
 ```bash
 ollama pull qwen3:14b                    # any model whose capabilities include "tools" works
-OLLAMA_MODEL=qwen3:14b OLLAMA_THINK=0 python3 examples/ollama_agent.py "What is the latest price of AAPL and MSFT?"
+OLLAMA_THINK=0 python3 examples/ollama_agent.py "What is the latest price of AAPL and MSFT?"
 ```
 
-`OLLAMA_THINK=0` turns off qwen3's thinking phase: queries took about 3 to 25 seconds instead of 1.5 to 2.5 minutes in our runs, with the same
-results in our tests. The script's default model is the much smaller `llama3.2` (3B), which is fast but unreliable:
-it misread account positions and invented commands.
+`OLLAMA_THINK=0` turns off qwen3's thinking phase: queries took about 3 to 25 seconds instead of 1.5 to 2.5 minutes in
+our runs, with the same results in our tests. Thinking is on by default, so set it for interactive use. For a much
+smaller model, set `OLLAMA_MODEL=llama3.2` (3B): it is fast but unreliable (it misread account positions and invented commands).
 
-Settings: `OLLAMA_MODEL` (default `llama3.2`), `OLLAMA_THINK`, `OLLAMA_HOST`, `OLLAMA_NUM_CTX`, `SCHWAB_BIN`. Only commands
+Settings: `OLLAMA_MODEL` (default `qwen3:14b`), `OLLAMA_THINK`, `OLLAMA_HOST`, `OLLAMA_NUM_CTX`, `SCHWAB_BIN`. Only commands
 the CLI marks read-only are allowed; order writes are refused in code. Even with a 14B model, verify numbers against the
 raw CLI output before acting on them.
 For MCP-capable local clients, use the MCP server above instead.
