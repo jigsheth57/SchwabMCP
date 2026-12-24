@@ -108,8 +108,8 @@ class Cli(Base):
             self.assertIsNone(e["result"])
             self.assertIn(e["error"]["code"], ERRORS)
 
-    def test_guide_and_spec(self):
-        p, e = self.run_cli("guide")
+    def test_help_and_spec(self):
+        p, e = self.run_cli("help")
         self.assertEqual(p.returncode, 0)
         self.assert_envelope(e)
         self.assertEqual(len(e["result"]["commands"]), 23)

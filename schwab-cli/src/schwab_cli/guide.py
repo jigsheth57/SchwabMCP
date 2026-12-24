@@ -1,4 +1,4 @@
-"""`guide` and `spec` commands: machine-readable CLI description."""
+"""`help` and `spec` commands: machine-readable CLI description."""
 from . import SCHEMA_VERSION, __version__
 from .core import ERRORS
 

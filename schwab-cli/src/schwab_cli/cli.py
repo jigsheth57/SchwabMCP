@@ -17,7 +17,7 @@ MODEL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "model.jso
 class Parser(argparse.ArgumentParser):
     def error(self, message):
         code = "INPUT_MISSING_REQUIRED" if "required" in message or "expected" in message else "INPUT_INVALID_FORMAT"
-        raise CliError(code, message, {"usage": self.format_usage().strip()}, "Run: schwab guide   (or add --help)")
+        raise CliError(code, message, {"usage": self.format_usage().strip()}, "Run: schwab help   (or add --help)")
 
 
 def load_model():
@@ -34,12 +34,12 @@ def build_parser(model):
     common.add_argument("--verbose", action="store_true", default=S)
 
     root = Parser(prog="schwab", parents=[common], allow_abbrev=False,
-                  description="Agent-first CLI for Schwab Trader + Market Data APIs. Start with: schwab guide",
+                  description="Agent-first CLI for Schwab Trader + Market Data APIs. Start with: schwab help",
                   formatter_class=argparse.RawDescriptionHelpFormatter)
     root.add_argument("--version", action="store_true")
     sub = root.add_subparsers(dest="group", parser_class=Parser, metavar="<group>")
 
-    sub.add_parser("guide", parents=[common], help="Machine-readable usage guide (JSON)", allow_abbrev=False)
+    sub.add_parser("help", parents=[common], help="Machine-readable usage guide (JSON)", allow_abbrev=False)
     sp = sub.add_parser("spec", parents=[common], help="Command metadata or schemas", allow_abbrev=False)
     sp.add_argument("--schema", help="Dump a request/response schema by name")
     sp.add_argument("--api", choices=["trader", "marketdata"], default="trader")
@@ -94,9 +94,9 @@ def run(argv, model, log):
     if args.version:
         return "version", {"version": __version__, "schema_version": SCHEMA_VERSION}, [], None
     if not args.group:
-        raise CliError("INPUT_MISSING_REQUIRED", "No command given", suggestion="Run: schwab guide")
-    if args.group == "guide":
-        return "guide", build_guide(model), [], None
+        raise CliError("INPUT_MISSING_REQUIRED", "No command given", suggestion="Run: schwab help")
+    if args.group == "help":
+        return "help", build_guide(model), [], None
     if args.group == "spec":
         if args.schema:
             schemas = model["schemas"][args.api]

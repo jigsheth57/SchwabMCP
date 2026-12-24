@@ -9,13 +9,13 @@ Tooling that lets AI agents (and humans) work with the Charles Schwab **Trader A
 | Path | Description |
 |---|---|
 | [`schwab-cli/`](schwab-cli/) | `schwab`, an agent-first command-line client for Schwab's APIs. Python 3.11+, no third-party dependencies. |
-| `specs/` | Source Schwab OpenAPI specs (`Accounts_Trading_Production.json`, `Market_Data.json`) the CLI is generated from. |
+| [`schwab-cli/specs/`](schwab-cli/specs/) | Source Schwab OpenAPI specs (`Accounts_Trading_Production.json`, `Market_Data.json`) the CLI is generated from. |
 
 ## About schwab-cli
 
 - Covers accounts, orders, transactions, user preferences, quotes, option chains, price history, movers, market hours, and instruments.
 - Every command prints one JSON envelope on stdout, with stable error codes and exit codes.
-- `schwab guide` returns the whole CLI (commands, flags, examples, errors, workflows) as JSON, so an agent can use it with no prior context.
+- `schwab help` returns the whole CLI (commands, flags, examples, errors, workflows) as JSON, so an agent can use it with no prior context.
 - Read-only by default. Order placement, replacement, and cancellation are plan-first and need layered explicit confirmation (flag, plan fingerprint, and `SCHWAB_ALLOW_LIVE_ORDERS=true`).
 - OAuth2 login with automatic access-token refresh.
 

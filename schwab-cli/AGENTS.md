@@ -8,5 +8,5 @@
 - Do not weaken the order-write gates in `ops.py::order_write`. Never add retries to non-read operations.
 - Tests mock all HTTP (`tests/mock_server.py`). Never write a test that calls the real Schwab API or places an order.
 - Run: `python3 -m unittest discover -s tests`.
-- Using the CLI (as an agent): read `schwab guide` once. If an error has `code` AUTH_MISSING / AUTH_TOKEN_EXPIRED, stop and
+- Using the CLI (as an agent): read `schwab help` once. If an error has `code` AUTH_MISSING / AUTH_TOKEN_EXPIRED, stop and
   ask the human to log in. Never pass `--confirm-live-order` unless the human approved that exact plan.

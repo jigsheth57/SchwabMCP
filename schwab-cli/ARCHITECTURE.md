@@ -9,7 +9,7 @@ spec-patches.json ─┘ (documents corrections)                          │
                                          client.py urllib client, retry (reads only), error mapping
                                          validate.py schema subset + date conversion
                                          ops.py   generic reads, account hash resolution, guarded order writes
-                                         guide.py guide/spec output
+                                         guide.py help/spec output
 ```
 
 ## Decisions
@@ -17,7 +17,7 @@ spec-patches.json ─┘ (documents corrections)                          │
 - **Contract:** the envelope and error taxonomy follow `output-contract.md` (single `error` object, `meta`, exit codes
   0–11). From CLI-MANIFEST we additionally use retry hints (`recoverable`, `suggestion`), `auth status`, and no prompting
   under `LLM=true`. The manifest's `errors[]`/`metrics` array shape is **not** used, to avoid mixing two contracts.
-- **Table-driven commands:** one generated `model.json` (23 operations) drives parsing, validation, `guide`, and `spec`.
+- **Table-driven commands:** one generated `model.json` (23 operations) drives parsing, validation, `help`, and `spec`.
   Command names are resource.verb (`order place`), flags are kebab-case versions of the API parameter names.
 - **Zero dependencies:** urllib, argparse, tomllib. Config is TOML and patches are JSON (not YAML) for that reason.
 - **Environments:** Schwab has only production. `--env` accepts only `prod`; no invented test/syst profiles.

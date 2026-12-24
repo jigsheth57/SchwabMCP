@@ -4,7 +4,7 @@ An agent-first command-line client for the Charles Schwab **Trader API** (accoun
 preferences) and **Market Data API** (quotes, option chains, price history, movers, market hours, instruments).
 
 - One JSON envelope on stdout for every command; diagnostics on stderr; stable error codes and exit codes.
-- `schwab guide` returns the whole CLI (commands, flags, examples, errors, workflows) as JSON, so an AI agent can use it zero-shot.
+- `schwab help` returns the whole CLI (commands, flags, examples, errors, workflows) as JSON, so an AI agent can use it zero-shot.
 - Read-only by default. Order changes are plan-first and need explicit, layered confirmation.
 - Python 3.11+, **no third-party dependencies**.
 
@@ -95,7 +95,7 @@ SCHWAB_ALLOW_LIVE_ORDERS=true schwab order place --account <A> --data-file order
 ## Commands
 
 Every command accepts `--format json|table`, `--env prod` (the only environment Schwab has), `--quiet`, `--verbose`.
-Use `schwab <group> <verb> --help` for flags and examples, or `schwab guide` for everything.
+Use `schwab <group> <verb> --help` for flags and examples, or `schwab help` for everything.
 
 | Command | Type | Required flags | Schwab endpoint | API |
 |---|---|---|---|---|
@@ -123,7 +123,7 @@ Use `schwab <group> <verb> --help` for flags and examples, or `schwab guide` for
 | `schwab transaction list` | read | `--account --start-date --end-date --types` | `GET /accounts/{accountNumber}/transactions` | trader |
 | `schwab user-preference get` | read | — | `GET /userPreference` | trader |
 | `schwab auth url` / `login` / `refresh` / `status` / `logout` | local | — | OAuth token endpoint | — |
-| `schwab guide` / `schwab spec [--schema NAME \| --command ID]` | local | — | — | — |
+| `schwab help` / `schwab spec [--schema NAME \| --command ID]` | local | — | — | — |
 
 ## Output contract
 
