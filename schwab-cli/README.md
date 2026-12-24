@@ -57,7 +57,7 @@ schwab auth status
 schwab account numbers                                   # plain account number <-> encrypted hashValue
 schwab account get --account <number-or-hash> --fields positions
 schwab quote list --symbols AAPL,MSFT
-schwab option-chain get --symbol AAPL --contract-type CALL --strike-count 5
+schwab option-chain get --symbol AAPL --contract-type CALL --strike-count 5   # more: examples/option-chain.md
 schwab price-history get --symbol AAPL --period-type month --period 1 --frequency-type daily --frequency 1
 schwab order list --account <A> --from-entered-time 2026-12-01 --to-entered-time 2026-12-23 --status FILLED
 schwab spec --schema OrderRequest                        # JSON schema for order bodies
@@ -213,5 +213,5 @@ python3 -m unittest discover -s tests      # all HTTP is mocked; tests never con
 python3 tools/build_model.py               # regenerate src/schwab_cli/model.json after changing specs/ or the patches
 ```
 
-Layout: `src/schwab_cli/` (code), `examples/` (Ollama agent), `specs/` (OpenAPI inputs), `tools/` (model builder), `tests/`, `config/`.
+Layout: `src/schwab_cli/` (code), `examples/` (option-chain walkthrough and table script, Ollama agent), `specs/` (OpenAPI inputs), `tools/` (model builder), `tests/`, `config/`.
 More: `ARCHITECTURE.md` (design decisions), `AGENTS.md` (rules for coding agents), `VALIDATION.md` (tested vs. assumed).
