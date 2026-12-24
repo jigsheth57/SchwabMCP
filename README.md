@@ -18,6 +18,7 @@ Tooling that lets AI agents (and humans) work with the Charles Schwab **Trader A
 - `schwab help` returns the whole CLI (commands, flags, examples, errors, workflows) as JSON, so an agent can use it with no prior context.
 - Read-only by default. Order placement, replacement, and cancellation are plan-first and need layered explicit confirmation (flag, plan fingerprint, and `SCHWAB_ALLOW_LIVE_ORDERS=true`).
 - OAuth2 login with automatic access-token refresh.
+- `schwab-mcp`: a read-only MCP server (stdio) exposing the commands as tools, and `examples/ollama_agent.py` for driving the CLI with a local Ollama model. See `schwab-cli/README.md`.
 
 ## Projects built on schwab-cli
 

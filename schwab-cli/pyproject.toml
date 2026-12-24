@@ -11,6 +11,7 @@ dependencies = []
 
 [project.scripts]
 schwab = "schwab_cli.cli:main"
+schwab-mcp = "schwab_cli.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

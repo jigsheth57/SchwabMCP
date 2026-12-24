@@ -14,7 +14,7 @@ preferences) and **Market Data API** (quotes, option chains, price history, move
 ## Contents
 
 [Install](#install) · [Authenticate](#authenticate) · [Quick start](#quick-start) · [Order safety](#order-safety) ·
-[Commands](#commands) · [Output contract](#output-contract) · [Configuration](#configuration) · [Security](#security) ·
+[Commands](#commands) · [MCP server](#mcp-server) · [Local LLM (Ollama)](#local-llm-ollama) · [Output contract](#output-contract) · [Configuration](#configuration) · [Security](#security) ·
 [Development](#development)
 
 ## Install
@@ -125,6 +125,39 @@ Use `schwab <group> <verb> --help` for flags and examples, or `schwab help` for 
 | `schwab auth url` / `login` / `refresh` / `status` / `logout` | local | — | OAuth token endpoint | — |
 | `schwab help` / `schwab spec [--schema NAME \| --command ID]` | local | — | — | — |
 
+## MCP server
+
+`schwab-mcp` (installed with the package) is a dependency-free MCP server over stdio. It exposes every **read-only**
+command as a tool (`quote_list`, `account_get`, `option_chain_get`, ... plus `auth_status`; 21 in total). Order writes
+(`order place|replace|cancel`) are **not exposed**; `order_preview` is, and it only calls Schwab's preview endpoint.
+Each tool call runs the CLI, so auth, validation, and the JSON envelope behave exactly as on the command line;
+`isError` is set when the envelope has `ok: false`. Flag `--start-date` becomes argument `start_date`; comma-separated
+flags accept a string or an array; `order_preview` takes `data` as an object.
+
+Log in once with `schwab auth login`, then register the server with your MCP client. The client launches it, so pass
+the app credentials through its environment (needed to refresh the access token):
+
+```json
+{"mcpServers": {"schwab": {"command": "/path/to/schwab-cli/.venv/bin/schwab-mcp",
+  "env": {"SCHWAB_APP_KEY": "...", "SCHWAB_APP_SECRET": "...", "SCHWAB_REDIRECT_URI": "https://your-host.example/callback"}}}}
+```
+
+Claude Code: `claude mcp add schwab -e SCHWAB_APP_KEY=... -e SCHWAB_APP_SECRET=... -e SCHWAB_REDIRECT_URI=... -- /path/to/.venv/bin/schwab-mcp`
+
+## Local LLM (Ollama)
+
+`examples/ollama_agent.py` is a small read-only agent: a local Ollama model calls the CLI through tool calling.
+
+```bash
+ollama pull llama3.2                     # any model whose capabilities include "tools"
+python3 examples/ollama_agent.py "What is the latest price of AAPL and MSFT?"
+```
+
+Settings: `OLLAMA_MODEL` (default `llama3.2`), `OLLAMA_HOST`, `OLLAMA_NUM_CTX`, `SCHWAB_BIN`. Only commands the CLI marks
+read-only are allowed; order writes are refused in code. Small models (3B) are unreliable at multi-step tool use and at
+reading large results such as account positions; verify numbers, and prefer a larger model for anything that matters.
+For MCP-capable local clients, use the MCP server above instead.
+
 ## Output contract
 
 ```json
@@ -180,5 +213,5 @@ python3 -m unittest discover -s tests      # all HTTP is mocked; tests never con
 python3 tools/build_model.py               # regenerate src/schwab_cli/model.json after changing specs/ or the patches
 ```
 
-Layout: `src/schwab_cli/` (code), `specs/` (OpenAPI inputs), `tools/` (model builder), `tests/`, `config/`.
+Layout: `src/schwab_cli/` (code), `examples/` (Ollama agent), `specs/` (OpenAPI inputs), `tools/` (model builder), `tests/`, `config/`.
 More: `ARCHITECTURE.md` (design decisions), `AGENTS.md` (rules for coding agents), `VALIDATION.md` (tested vs. assumed).
