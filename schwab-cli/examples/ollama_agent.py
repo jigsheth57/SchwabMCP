@@ -55,18 +55,48 @@ def run(args, timeout=90):
 
 
 def load_catalog():
-    """Allowlist of (group, verb) tuples that are read-only according to the CLI's own model."""
+    """Return (read_ops, write_keys): read-only commands by (group, verb), and the write commands to refuse."""
     ops = json.loads(run(["help"]))["result"]["commands"]
-    return {tuple(o["argv"].split()[1:]) for o in ops if o["kind"] == "read"} | ALWAYS_OK
+    key = lambda o: tuple(o["argv"].split()[1:])
+    read = {key(o): o for o in ops if o["kind"] == "read"}
+    for k in ALWAYS_OK:
+        read.setdefault(k, None)
+    return read, {key(o) for o in ops if o["kind"] != "read"}
 
 
-def call_schwab(args, allowed):
+def usage(o):
+    flags = " ".join(f["flag"] + ("" if f["required"] else "?") for f in o["flags"] if f["flag"] != "--data-file")
+    return "%s %s" % (" ".join(o["argv"].split()[1:]), flags)
+
+
+def usage_hint(args, read):
+    """Correct usage for whatever the model was trying to run. Only sent after a failed call: listing every command
+    in the system prompt makes small models print tool calls as text, but a targeted hint helps them self-correct."""
+    first = args[0] if args else ""
+    groups = {first, first + "-" + args[1] if len(args) > 1 else first}  # "option chain" -> "option-chain"
+    close = [o for k, o in read.items() if o and k[0] in groups]
+    if close:
+        return "Usage (flags ending in ? are optional): " + " | ".join(usage(o) for o in close)
+    return "Valid commands: " + ", ".join(" ".join(k) for k in sorted(read))
+
+
+def call_schwab(args, catalog):
+    read, writes = catalog
     if not isinstance(args, list) or not all(isinstance(a, str) for a in args):
         return json.dumps({"ok": False, "error": "args must be a list of strings"})
-    key = tuple(args[:2]) if tuple(args[:2]) in allowed else tuple(args[:1])
-    if key not in allowed:
-        return json.dumps({"ok": False, "error": "command not allowed (read-only agent)", "args": args})
+    key = tuple(args[:2]) if tuple(args[:2]) in read else tuple(args[:1])
+    if tuple(args[:2]) in writes:
+        return json.dumps({"ok": False, "error": "order writes are disabled in this read-only agent", "args": args})
+    if key not in read:
+        return json.dumps({"ok": False, "error": "unknown command", "args": args, "hint": usage_hint(args, read)})
     out = run(args)
+    try:
+        env = json.loads(out)
+        if not env["ok"] and env["error"]["code"].startswith("INPUT_"):
+            env["hint"] = usage_hint(args, read)
+            out = json.dumps(env)
+    except (ValueError, KeyError, TypeError):
+        pass
     if len(out) > MAX_RESULT_CHARS:
         out = out[:MAX_RESULT_CHARS] + '\n...[truncated; narrow the request, e.g. fewer symbols or fields]'
     return out
@@ -106,7 +136,7 @@ def chat(messages, tools):
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    allowed = load_catalog()
+    catalog = load_catalog()
     tools = [{"type": "function", "function": {
         "name": "schwab",
         "description": "Run a read-only schwab CLI command; returns a JSON envelope (use its `result`).",
@@ -115,9 +145,13 @@ def main():
             "description": "Everything after 'schwab', e.g. quote list --symbols AAPL,MSFT"}}}}}]
     # Keep this short: listing every command in the prompt makes small models print tool calls as text
     # (they treat each command as a tool name). Flags are discoverable from the CLI's own error messages.
-    system = ("Use the schwab tool to answer questions about a Schwab brokerage. Read-only. "
-              "Examples of the command argument: quote list --symbols AAPL,MSFT | "
-              "account get --account 12345678 --fields positions | account numbers. "
+    system = ("Use the schwab tool to answer questions about a Schwab brokerage. Read-only: you cannot place orders. "
+              "Each of these is ONE example of the command argument:\n"
+              "quote list --symbols AAPL,MSFT\n"
+              "account get --account 12345678 --fields positions\n"
+              "account numbers\n"
+              "option-chain get --symbol QQQ --contract-type CALL --strike-count 5 --from-date 2026-12-24 --to-date 2026-12-24\n"
+              "If a command fails, read the hint in the error and retry with the corrected command. "
               "If you get an AUTH_* error, stop and tell the user to run `schwab auth login`.")
     messages = [{"role": "system", "content": system}, {"role": "user", "content": " ".join(sys.argv[1:])}]
     for _ in range(MAX_TURNS):
@@ -130,7 +164,7 @@ def main():
         for c in calls:
             args = parse_args(c["function"]["arguments"])
             print("[schwab %s]" % " ".join(args or []), file=sys.stderr)
-            messages.append({"role": "tool", "tool_name": c["function"]["name"], "content": call_schwab(args, allowed)})
+            messages.append({"role": "tool", "tool_name": c["function"]["name"], "content": call_schwab(args, catalog)})
     print("Stopped after %d tool turns without a final answer." % MAX_TURNS, file=sys.stderr)
     sys.exit(1)
 
